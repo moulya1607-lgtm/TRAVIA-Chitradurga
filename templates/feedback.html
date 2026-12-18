@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Place Feedback | SmartTour</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            background: #f2f5f1;
+            color: #26382e;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #123c2c;
+        }
+
+        h1 {
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #123c2c;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back:hover {
+            color: #d49b35;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group > label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        select, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            background: white;
+        }
+
+        select:focus, textarea:focus {
+            border-color: #123c2c;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        /* STAR RATING */
+
+        .star-rating {
+            display: flex;
+            flex-direction: row;
+            direction: ltr;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .star-rating label {
+            cursor: pointer;
+            font-size: 36px;
+            color: #d3d3d3;
+            transition: 0.2s;
+        }
+
+        .star-rating input {
+            position: absolute;
+            opacity: 0;
+            width: 1px;
+            height: 1px;
+        }
+
+        .star-rating label.active,
+        .star-rating label:hover {
+            color: #f5b400;
+        }
+
+        .rating-text {
+            font-size: 13px;
+            color: #777;
+            margin-top: 7px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background: #123c2c;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #1b5b40;
+        }
+
+        .message {
+            padding: 12px;
+            background: #e8f5e9;
+            color: #256029;
+            border-radius: 7px;
+            margin-bottom: 15px;
+        }
+
+        /* PUBLIC REVIEWS */
+
+        .reviews-heading {
+            margin-bottom: 10px;
+        }
+
+        .reviews-subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .review-card {
+            border: 1px solid #e2e8e3;
+            border-left: 5px solid #123c2c;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 18px;
+            background: #fcfdfc;
+        }
+
+        .review-place {
+            font-size: 19px;
+            font-weight: bold;
+            color: #123c2c;
+            margin-bottom: 8px;
+        }
+
+        .reviewer {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .review-rating {
+            margin: 8px 0;
+            font-size: 14px;
+        }
+
+        .review-stars {
+            color: #f5b400;
+            font-size: 19px;
+            letter-spacing: 2px;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 30px 15px;
+            color: #777;
+            background: #f7f9f7;
+            border-radius: 10px;
+        }
+
+        .comments {
+            margin-top: 15px;
+            padding: 12px;
+            background: #f2f5f1;
+            border-radius: 8px;
+            line-height: 1.5;
+        }
+
+        .review-date {
+            font-size: 12px;
+            color: #999;
+            margin-top: 12px;
+        }
+
+        @media(max-width: 500px) {
+            .container {
+                padding: 22px;
+            }
+
+            .star-rating label {
+                font-size: 31px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- FEEDBACK FORM -->
+
+<div class="container">
+
+    <a href="{{ url_for('home') }}" class="back">
+        ← Back to Dashboard
+    </a>
+
+    <h1>⭐ Share Your Experience</h1>
+
+    <p class="subtitle">
+        Visited a place in Chitradurga?
+        Share your experience and help other tourists.
+    </p>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% if session.get('user_id') %}
+
+    <form action="{{ url_for('submit_feedback') }}" method="POST">
+
+        <div class="form-group">
+            <label>Select Tourist Place</label>
+
+            <select name="place_name" required>
+                <option value="">-- Choose a place --</option>
+                <option>Chitradurga Fort</option>
+                <option>Chandravalli Caves</option>
+                <option>Vani Vilas Sagar</option>
+                <option>Jogimatti</option>
+                <option>Adumalleshwara</option>
+                <option>Murugha Matha</option>
+                <option>Holalkere Ganesha Temple</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Have you visited this place?</label>
+
+            <select name="visited" required>
+                <option value="">-- Select --</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Overall Experience</label>
+
+            <div class="star-rating">
+                {% for i in range(1, 6) %}
+                <label>
+                    <input type="radio" name="experience_rating"
+                           value="{{ i }}" required>
+                    <span>★</span>
+                </label>
+                {% endfor %}
+            </div>
+
+            <div class="rating-text">Tap a star to rate your experience.</div>
+        </div>
+
+        <div class="form-group">
+            <label>Cleanliness Rating</label>
+
+            <div class="star-rating">
+                {% for i in range(1, 6) %}
+                <label>
+                    <input type="radio" name="cleanliness_rating"
+                           value="{{ i }}" required>
+                    <span>★</span>
+                </label>
+                {% endfor %}
+            </div>
+
+            <div class="rating-text">Tap a star to rate cleanliness.</div>
+        </div>
+
+        <div class="form-group">
+            <label>Maintenance Rating</label>
+
+            <div class="star-rating">
+                {% for i in range(1, 6) %}
+                <label>
+                    <input type="radio" name="maintenance_rating"
+                           value="{{ i }}" required>
+                    <span>★</span>
+                </label>
+                {% endfor %}
+            </div>
+
+            <div class="rating-text">Tap a star to rate maintenance.</div>
+        </div>
+
+        <div class="form-group">
+            <label>Your Comments / Suggestions</label>
+
+            <textarea name="comments"
+                      placeholder="Share your experience, suggestions or feedback..."></textarea>
+        </div>
+
+        <button type="submit">Submit Feedback</button>
+
+    </form>
+
+    {% else %}
+
+    <div class="empty-message">
+        Please <a href="{{ url_for('login') }}">login</a> to submit your feedback.
+        You can still read other tourists' reviews below.
+    </div>
+
+    {% endif %}
+
+</div>
+
+
+<!-- PUBLIC REVIEWS SECTION -->
+
+<div class="container">
+
+    <h2 class="reviews-heading">📝 Tourist Reviews</h2>
+
+    <p class="reviews-subtitle">
+        Read experiences shared by other tourists visiting Chitradurga.
+    </p>
+
+    {% if feedback_list %}
+
+        {% for review in feedback_list %}
+
+        <div class="review-card">
+
+            <div class="review-place">
+                🏛️ {{ review['place_name'] }}
+            </div>
+
+            <div class="reviewer">
+                Reviewed by <strong>{{ review['reviewer_name'] or 'Tourist' }}</strong>
+            </div>
+
+            <div class="review-rating">
+                Overall Experience:
+                <span class="review-stars">
+                    {% for i in range(1, 6) %}
+                        {% if i <= review['experience_rating'] %}★{% else %}☆{% endif %}
+                    {% endfor %}
+                </span>
+                ({{ review['experience_rating'] }}/5)
+            </div>
+
+            <div class="review-rating">
+                Cleanliness:
+                <span class="review-stars">
+                    {% for i in range(1, 6) %}
+                        {% if i <= review['cleanliness_rating'] %}★{% else %}☆{% endif %}
+                    {% endfor %}
+                </span>
+                ({{ review['cleanliness_rating'] }}/5)
+            </div>
+
+            <div class="review-rating">
+                Maintenance:
+                <span class="review-stars">
+                    {% for i in range(1, 6) %}
+                        {% if i <= review['maintenance_rating'] %}★{% else %}☆{% endif %}
+                    {% endfor %}
+                </span>
+                ({{ review['maintenance_rating'] }}/5)
+            </div>
+
+            {% if review['comments'] %}
+            <div class="comments">
+                <strong>Comment:</strong><br>
+                {{ review['comments'] }}
+            </div>
+            {% endif %}
+
+            <div class="review-date">
+                {{ review['created_at'] }}
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty-message">
+            <h3>No reviews yet!</h3>
+            <p>Be the first tourist to share your experience.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+
+<script>
+    document.querySelectorAll('.star-rating').forEach(group => {
+
+        const stars = group.querySelectorAll('label');
+
+        stars.forEach((star, index) => {
+
+            star.addEventListener('click', function () {
+
+                const selectedValue = index + 1;
+
+                stars.forEach((item, starIndex) => {
+
+                    if (starIndex < selectedValue) {
+                        item.classList.add('active');
+                    } else {
+                        item.classList.remove('active');
+                    }
+
+                });
+
+            });
+
+        });
+
+    });
+</script>
+
+</body>
+</html>

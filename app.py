@@ -252,10 +252,146 @@ def hospital():
 def ai_assistant():
     return render_template('ai_assistant.html')
 
+
+# EMERGENCY
+
 @app.route('/emergency')
 def emergency():
     return render_template('emergency.html')
 
+
+# ATM
+
+@app.route('/atm')
+def atm():
+    return render_template('atm.html')
+
+
+# BUDGET CALCULATOR
+
+@app.route('/budget')
+def budget():
+    return render_template('budget.html')
+
+
+# =====================================
+# PLACE-WISE FEEDBACK
+# =====================================
+
+# DISPLAY FEEDBACK
+# Everyone can view submitted feedback.
+
+@app.route('/feedback')
+def feedback():
+
+    connection = get_db_connection()
+
+    feedback_list = connection.execute("""
+        SELECT
+            place_feedback.place_name,
+            place_feedback.experience_rating,
+            place_feedback.cleanliness_rating,
+            place_feedback.maintenance_rating,
+            place_feedback.comments,
+            place_feedback.created_at,
+            users.name AS reviewer_name
+        FROM place_feedback
+        LEFT JOIN users
+        ON place_feedback.user_id = users.id
+        ORDER BY place_feedback.created_at DESC
+    """).fetchall()
+
+    connection.close()
+
+    return render_template(
+        'feedback.html',
+        feedback_list=feedback_list
+    )
+
+
+# SUBMIT FEEDBACK
+# Only logged-in visitors can submit feedback.
+
+@app.route('/submit-feedback', methods=['POST'])
+def submit_feedback():
+
+    if not session.get('user_id'):
+        flash("Please login to submit your feedback.")
+        return redirect(url_for('login'))
+
+    place_name = request.form.get('place_name', '').strip()
+    visited = request.form.get('visited', '')
+    comments = request.form.get('comments', '').strip()
+
+    allowed_places = [
+        "Chitradurga Fort",
+        "Chandravalli Caves",
+        "Vani Vilas Sagar",
+        "Jogimatti",
+        "Adumalleshwara",
+        "Murugha Matha",
+        "Holalkere Ganesha Temple"
+    ]
+
+    if place_name not in allowed_places:
+        flash("Please select a valid tourist place.")
+        return redirect(url_for('feedback'))
+
+    if visited != "Yes":
+        flash("You can submit feedback only after visiting the place.")
+        return redirect(url_for('feedback'))
+
+    try:
+
+        experience = int(request.form.get('experience_rating', 0))
+        cleanliness = int(request.form.get('cleanliness_rating', 0))
+        maintenance = int(request.form.get('maintenance_rating', 0))
+
+        ratings = [experience, cleanliness, maintenance]
+
+        if not all(1 <= rating <= 5 for rating in ratings):
+            raise ValueError
+
+    except (ValueError, TypeError):
+
+        flash("Please provide valid ratings between 1 and 5.")
+        return redirect(url_for('feedback'))
+
+    connection = get_db_connection()
+
+    connection.execute("""
+        INSERT INTO place_feedback
+        (
+            user_id,
+            place_name,
+            visited,
+            experience_rating,
+            cleanliness_rating,
+            maintenance_rating,
+            comments
+        )
+        VALUES (?, ?, ?, ?, ?, ?, ?)
+    """, (
+        session['user_id'],
+        place_name,
+        visited,
+        experience,
+        cleanliness,
+        maintenance,
+        comments
+    ))
+
+    connection.commit()
+    connection.close()
+
+    flash("Thank you! Your feedback has been submitted successfully.")
+
+    return redirect(url_for('feedback'))
+
+
+# =====================================
+# RUN APPLICATION
+# =====================================
 
 if __name__ == '__main__':
     app.run(debug=True)

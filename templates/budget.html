@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartTour - Budget Calculator</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            background: #f3f7f4;
+            color: #26382e;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #145c3d, #27865d);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin: 0 0 10px;
+        }
+
+        .box {
+            background: white;
+            padding: 25px;
+            margin-bottom: 22px;
+            border-radius: 13px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        h2 {
+            color: #176044;
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 15px 0 7px;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        .place {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 13px;
+            border-bottom: 1px solid #eee;
+            gap: 10px;
+        }
+
+        .place label {
+            margin: 0;
+            font-weight: normal;
+        }
+
+        .place input {
+            margin-right: 8px;
+        }
+
+        .fee {
+            color: #176044;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .calculate-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background: #176044;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .calculate-btn:hover {
+            background: #27865d;
+        }
+
+        .result {
+            display: none;
+            background: #e9f7ee;
+            padding: 22px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .result h2 {
+            color: #145c3d;
+        }
+
+        .total {
+            font-size: 27px;
+            font-weight: bold;
+            color: #145c3d;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #cbded0;
+            gap: 15px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 11px 18px;
+            background: #333;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            margin-bottom: 20px;
+        }
+
+        .note {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="/" class="back-btn">← Back to Dashboard</a>
+
+    <div class="header">
+        <h1>💰 Trip Budget Calculator</h1>
+        <p>Plan your Chitradurga trip and calculate your estimated expenses.</p>
+    </div>
+
+    <div class="box">
+
+        <h2>1. Trip Information</h2>
+
+        <label>Number of People</label>
+        <input type="number" id="people" min="1" value="2">
+
+        <label>Number of Days</label>
+        <input type="number" id="days" min="1" value="2">
+
+    </div>
+
+    <div class="box">
+
+        <h2>2. Select Tourist Places</h2>
+
+        <p>Select the places you want to visit.</p>
+
+        <div class="place">
+            <label>
+                <input type="checkbox" class="destination" value="20">
+                Chitradurga Fort
+            </label>
+            <span class="fee">₹20 / person</span>
+        </div>
+
+        <div class="place">
+            <label>
+                <input type="checkbox" class="destination" value="0">
+                Chandravalli Caves
+            </label>
+            <span class="fee">Free*</span>
+        </div>
+
+        <div class="place">
+            <label>
+                <input type="checkbox" class="destination" value="0">
+                Vani Vilas Sagar
+            </label>
+            <span class="fee">Free*</span>
+        </div>
+
+        <div class="place">
+            <label>
+                <input type="checkbox" class="destination" value="25">
+                Jogimatti
+            </label>
+            <span class="fee">₹25 / person*</span>
+        </div>
+
+        <div class="place">
+            <label>
+                <input type="checkbox" class="destination" value="0">
+                Adumalleshwara Temple
+            </label>
+            <span class="fee">₹50 / person</span>
+        </div>
+
+        <div class="place">
+            <label>
+                <input type="checkbox" class="destination" value="0">
+                Murugha Matha
+            </label>
+            <span class="fee">₹100 / person</span>
+        </div>
+
+        <div class="place">
+            <label>
+                <input type="checkbox" class="destination" value="0">
+                Holalkere Ganesha Temple
+            </label>
+            <span class="fee">Free*</span>
+        </div>
+
+        <p class="note">
+            *Indicative planning amounts. Confirm fees and access conditions
+            with the attraction before visiting. Jogimatti's listed fee is
+            subject to confirmation.
+        </p>
+
+    </div>
+
+    <div class="box">
+
+        <h2>3. Accommodation and Food</h2>
+
+        <label>Hotel Cost Per Room Per Night (₹)</label>
+        <input type="number" id="hotel" min="0" value="1500">
+
+        <label>Number of Rooms</label>
+        <input type="number" id="rooms" min="1" value="1">
+
+        <label>Food Cost Per Person Per Day (₹)</label>
+        <input type="number" id="food" min="0" value="400">
+
+    </div>
+
+    <div class="box">
+
+        <h2>4. Transportation</h2>
+
+        <label>Total Transportation Cost for the Entire Trip (₹)</label>
+        <input type="number" id="transport" min="0" value="2000">
+
+        <button class="calculate-btn" onclick="calculateBudget()">
+            Calculate My Trip Budget
+        </button>
+
+        <div class="result" id="result">
+
+            <h2>📊 Your Estimated Trip Budget</h2>
+
+            <div class="result-row">
+                <span>Tourist Entry Fees</span>
+                <strong id="entryTotal">₹0</strong>
+            </div>
+
+            <div class="result-row">
+                <span>Hotel Expenses</span>
+                <strong id="hotelTotal">₹0</strong>
+            </div>
+
+            <div class="result-row">
+                <span>Food Expenses</span>
+                <strong id="foodTotal">₹0</strong>
+            </div>
+
+            <div class="result-row">
+                <span>Transportation</span>
+                <strong id="transportTotal">₹0</strong>
+            </div>
+
+            <div class="result-row">
+                <span>Number of People</span>
+                <strong id="personCount">0</strong>
+            </div>
+
+            <br>
+
+            <p>Total Estimated Budget</p>
+            <div class="total" id="grandTotal">₹0</div>
+
+            <br>
+
+            <p>Estimated Cost Per Person</p>
+            <div class="total" id="perPerson">₹0</div>
+
+            <p class="note">
+                This is an approximate budget. Actual expenses may vary
+                depending on hotel rates, food choices and transportation.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function calculateBudget() {
+
+    let people = Number(document.getElementById("people").value);
+    let days = Number(document.getElementById("days").value);
+
+    let hotel = Number(document.getElementById("hotel").value);
+    let rooms = Number(document.getElementById("rooms").value);
+
+    let food = Number(document.getElementById("food").value);
+    let transport = Number(document.getElementById("transport").value);
+
+    if (
+        people < 1 || days < 1 || rooms < 1 ||
+        hotel < 0 || food < 0 || transport < 0 ||
+        !Number.isInteger(people) ||
+        !Number.isInteger(days) ||
+        !Number.isInteger(rooms)
+    ) {
+        alert("Please enter valid trip details.");
+        return;
+    }
+
+    let entryFee = 0;
+
+    document.querySelectorAll(".destination:checked").forEach(function(place) {
+        entryFee += Number(place.value) * people;
+    });
+
+    let hotelCost = hotel * rooms * days;
+
+    let foodCost = food * people * days;
+
+    let transportCost = transport;
+
+    let total = entryFee + hotelCost + foodCost + transportCost;
+
+    let perPerson = total / people;
+
+    document.getElementById("entryTotal").innerText =
+        "₹" + entryFee.toLocaleString("en-IN");
+
+    document.getElementById("hotelTotal").innerText =
+        "₹" + hotelCost.toLocaleString("en-IN");
+
+    document.getElementById("foodTotal").innerText =
+        "₹" + foodCost.toLocaleString("en-IN");
+
+    document.getElementById("transportTotal").innerText =
+        "₹" + transportCost.toLocaleString("en-IN");
+
+    document.getElementById("personCount").innerText = people;
+
+    document.getElementById("grandTotal").innerText =
+        "₹" + total.toLocaleString("en-IN");
+
+    document.getElementById("perPerson").innerText =
+        "₹" + perPerson.toLocaleString("en-IN");
+
+    document.getElementById("result").style.display = "block";
+
+}
+
+</script>
+
+</body>
+</html>

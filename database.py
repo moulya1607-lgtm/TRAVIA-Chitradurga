@@ -79,6 +79,21 @@ def initialize_database():
         )
     """)
 
+       # PLACE-WISE FEEDBACK TABLE
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS place_feedback (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL,
+            place_name TEXT NOT NULL,
+            visited TEXT NOT NULL CHECK(visited = 'Yes'),
+            experience_rating INTEGER NOT NULL CHECK(experience_rating BETWEEN 1 AND 5),
+            cleanliness_rating INTEGER NOT NULL CHECK(cleanliness_rating BETWEEN 1 AND 5),
+            maintenance_rating INTEGER NOT NULL CHECK(maintenance_rating BETWEEN 1 AND 5),
+            comments TEXT,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY(user_id) REFERENCES users(id)
+        )
+    """)
     connection.commit()
     connection.close()
 

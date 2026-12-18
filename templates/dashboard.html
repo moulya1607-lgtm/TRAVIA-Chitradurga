@@ -27,6 +27,9 @@
             <a href="/medical">Medical Shops</a>
             <a href="/hospital">Hospitals</a>
             <a href="#map">Explore Map</a>
+            <a href="/atm">ATM Locator</a>
+            <a href="/feedback">Feedback</a>
+            <a href="/budget">Budget Calculator</a>
             <a href="/trip-planner">Trip Planner</a>
             <a href="/ai-assistant">AI Assistant</a>
             <a href="/emergency">Emergency Help</a>
@@ -120,103 +123,108 @@
 
         </section>
 
-
         <!-- TOURIST PLACES -->
-        <section class="places" id="places">
+<section class="places" id="places">
 
-            <div class="section-heading">
-                <div>
-                    <span class="small-heading">EXPLORE THE DISTRICT</span>
-                    <h2 class="section-title">Popular Tourist Places</h2>
-                    <p>Discover amazing destinations around Chitradurga.</p>
-                </div>
+    <div class="section-heading">
+        <div>
+            <span class="small-heading">EXPLORE THE DISTRICT</span>
+            <h2 class="section-title">Popular Tourist Places</h2>
+            <p>Discover amazing destinations around Chitradurga.</p>
+        </div>
+    </div>
+
+    <div class="places-container">
+
+        <div class="place-card">
+            <img src="{{ url_for('static', filename='images/chitradurga_fort.jpg') }}" alt="Chitradurga Fort">
+            <div class="place-content">
+                <h3>Chitradurga Fort</h3>
+                <p>Chitradurga</p>
+                <a class="direction-btn" target="_blank" rel="noopener"
+                   href="https://www.google.com/maps/search/?api=1&query=Chitradurga+Fort+Karnataka">
+                    📍 Get Directions
+                </a>
             </div>
+        </div>
 
-            <div class="places-container">
-
-                <div class="place-card">
-                    <img
-                        src="{{ url_for('static', filename='images/chitradurga_fort.jpg') }}"
-                        alt="Chitradurga Fort"
-                    >
-                    <div class="place-content">
-                        <h3>Chitradurga Fort</h3>
-                        <p>Chitradurga</p>
-                    </div>
-                </div>
-
-                <div class="place-card">
-                    <img
-                        src="{{ url_for('static', filename='images/vanivilas.jpg') }}"
-                        alt="Vani Vilas Sagar"
-                    >
-                    <div class="place-content">
-                        <h3>Vani Vilas Sagar</h3>
-                        <p>Hiriyur</p>
-                    </div>
-                </div>
-
-                <div class="place-card">
-                    <img
-                        src="{{ url_for('static', filename='images/chandravalli.jpg') }}"
-                        alt="Chandravalli Caves"
-                    >
-                    <div class="place-content">
-                        <h3>Chandravalli Caves</h3>
-                        <p>Chitradurga</p>
-                    </div>
-                </div>
-
-                <div class="place-card">
-                    <img
-                        src="{{ url_for('static', filename='images/jogimatti.jpg') }}"
-                        alt="Jogimatti"
-                    >
-                    <div class="place-content">
-                        <h3>Jogimatti</h3>
-                        <p>Chitradurga</p>
-                    </div>
-                </div>
-
-                <div class="place-card">
-                    <img
-                        src="{{ url_for('static', filename='images/adumalleshwara.jpg') }}"
-                        alt="Adumalleshwara"
-                    >
-                    <div class="place-content">
-                        <h3>Adumalleshwara</h3>
-                        <p>Near Chitradurga</p>
-                    </div>
-                </div>
-
-                <div class="place-card">
-                    <img
-                        src="{{ url_for('static', filename='images/murugha_matha.jpg') }}"
-                        alt="Murugha Matha"
-                    >
-                    <div class="place-content">
-                        <h3>Murugha Matha</h3>
-                        <p>Chitradurga</p>
-                    </div>
-                </div>
-
-                <div class="place-card">
-                    <img
-                        src="{{ url_for('static', filename='images/holalkere_ganesha.jpg') }}"
-                        alt="Holalkere Ganesha Temple"
-                    >
-                    <div class="place-content">
-                        <h3>Holalkere Ganesha Temple</h3>
-                        <p>Holalkere</p>
-                    </div>
-                </div>
-
+        <div class="place-card">
+            <img src="{{ url_for('static', filename='images/vanivilas.jpg') }}" alt="Vani Vilas Sagar">
+            <div class="place-content">
+                <h3>Vani Vilas Sagar</h3>
+                <p>Hiriyur</p>
+                <a class="direction-btn" target="_blank" rel="noopener"
+                   href="https://www.google.com/maps/search/?api=1&query=Vani+Vilas+Sagar+Dam+Hiriyur">
+                    📍 Get Directions
+                </a>
             </div>
+        </div>
 
-        </section>
+        <div class="place-card">
+            <img src="{{ url_for('static', filename='images/chandravalli.jpg') }}" alt="Chandravalli Caves">
+            <div class="place-content">
+                <h3>Chandravalli Caves</h3>
+                <p>Chitradurga</p>
+                <a class="direction-btn" target="_blank" rel="noopener"
+                   href="https://www.google.com/maps/search/?api=1&query=Chandravalli+Caves+Chitradurga">
+                    📍 Get Directions
+                </a>
+            </div>
+        </div>
 
+        <div class="place-card">
+            <img src="{{ url_for('static', filename='images/jogimatti.jpg') }}" alt="Jogimatti">
+            <div class="place-content">
+                <h3>Jogimatti</h3>
+                <p>Chitradurga</p>
+                <a class="direction-btn" target="_blank" rel="noopener"
+                   href="https://www.google.com/maps/search/?api=1&query=Jogimatti+Chitradurga">
+                    📍 Get Directions
+                </a>
+            </div>
+        </div>
 
-        <!-- MAP AND INFORMATION -->
+        <div class="place-card">
+            <img src="{{ url_for('static', filename='images/adumalleshwara.jpg') }}" alt="Adumalleshwara">
+            <div class="place-content">
+                <h3>Adumalleshwara</h3>
+                <p>Near Chitradurga</p>
+                <a class="direction-btn" target="_blank" rel="noopener"
+                   href="https://www.google.com/maps/search/?api=1&query=Adumalleshwara+Temple+Chitradurga">
+                    📍 Get Directions
+                </a>
+            </div>
+        </div>
+
+        <div class="place-card">
+            <img src="{{ url_for('static', filename='images/murugha_matha.jpg') }}" alt="Murugha Matha">
+            <div class="place-content">
+                <h3>Murugha Matha</h3>
+                <p>Chitradurga</p>
+                <a class="direction-btn" target="_blank" rel="noopener"
+                   href="https://www.google.com/maps/search/?api=1&query=Murugha+Matha+Chitradurga">
+                    📍 Get Directions
+                </a>
+            </div>
+        </div>
+
+        <div class="place-card">
+            <img src="{{ url_for('static', filename='images/holalkere_ganesha.jpg') }}" alt="Holalkere Ganesha Temple">
+            <div class="place-content">
+                <h3>Holalkere Ganesha Temple</h3>
+                <p>Holalkere</p>
+                <a class="direction-btn" target="_blank" rel="noopener"
+                   href="https://www.google.com/maps/search/?api=1&query=Ganesha+Temple+Holalkere+Chitradurga">
+                    📍 Get Directions
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+       
+<!-- MAP AND INFORMATION -->
         <section class="bottom-section" id="map">
 
             <div class="map-box">
@@ -269,6 +277,10 @@
                     <p>District: Chitradurga</p>
                     <p>State: Karnataka</p>
                     <p>Country: India</p>
+                    <p>Language:Kannada</p>
+            </p>
+
+                 </p>
 
                 </div>
 

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartTour | ATM Locator</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #263238;
+        }
+
+        header {
+            background: linear-gradient(120deg, #173f35, #27845e);
+            color: white;
+            text-align: center;
+            padding: 42px 20px;
+        }
+
+        header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .intro {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            line-height: 1.7;
+        }
+
+        .search {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #d8dfdc;
+            border-radius: 8px;
+            font-size: 15px;
+            margin-bottom: 22px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            border-top: 4px solid #26966a;
+            box-shadow: 0 3px 12px #0000000d;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tag {
+            display: inline-block;
+            width: max-content;
+            background: #e5f5eb;
+            color: #176044;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .card h2 {
+            font-size: 19px;
+            color: #176044;
+            margin: 13px 0 8px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #59645f;
+            line-height: 1.65;
+            margin: 5px 0;
+        }
+
+        .actions {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+            margin-top: auto;
+            padding-top: 16px;
+        }
+
+        .actions a {
+            padding: 10px 13px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .directions {
+            background: #176044;
+            color: white;
+        }
+
+        .details {
+            background: #fff0df;
+            color: #a85613;
+        }
+
+        .note {
+            background: #fff5e8;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .back {
+            display: inline-block;
+            margin: 25px 0;
+            background: #176044;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 7px;
+            text-decoration: none;
+        }
+
+        #noResults {
+            display: none;
+            background: white;
+            padding: 22px;
+            border-radius: 9px;
+            text-align: center;
+        }
+
+        footer {
+            background: #173f35;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            margin-top: 35px;
+        }
+
+        @media(max-width: 900px) {
+            .grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media(max-width: 600px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🏧 ATMs in Chitradurga</h1>
+    <p>Find bank ATM locations, addresses and directions</p>
+</header>
+
+<main class="container">
+
+    <section class="intro">
+        <h2>ATM Locator</h2>
+        <p>
+            Browse ATM locations in Chitradurga and use the
+            directions button to open the location in Google Maps.
+            Search by bank name, road, area or landmark.
+        </p>
+    </section>
+
+    <input
+        class="search"
+        id="atmSearch"
+        type="search"
+        placeholder="Search ATM, bank, road or area..."
+        aria-label="Search ATM locations"
+    >
+
+    <section class="grid" id="atmGrid">
+
+        <article class="card">
+            <span class="tag">Axis Bank</span>
+            <h2>Axis Bank ATM – B D Road</h2>
+            <p><strong>Address:</strong> Ground Floor, Reddy Jana Sangha (R) Building, B D Road, Chickpet, Chitradurga, Karnataka – 577501.</p>
+            <p><strong>Bank contact:</strong> 1860 500 5555</p>
+            <div class="actions">
+                <a class="directions" target="_blank" rel="noopener"
+                   href="https://www.google.com/maps/search/?api=1&query=Axis+Bank+ATM+Reddy+Jana+Sangha+B+D+Road+Chitradurga">
+                    Get Directions
+                </a>
+                <a class="details" target="_blank" rel="noopener"
+                   href="https://branch.axis.bank.in/axis-bank-atm-chitradurga-a3hub101900/Home">
+                    Bank Details
+                </a>
+            </div>
+        </article>
+
+        <article class="card">
+            <span class="tag">HDFC Bank</span>
+            <h2>HDFC Bank ATM – Nehru Nagar</h2>
+            <p><strong>Address:</strong> Sri Krishna Complex, New LIC Office Road, near Taluk Office Road, Nehru Nagar, Chitradurga, Karnataka – 577501.</p>
+            <p><strong>Bank contact:</strong> 1800 1601</p>
+            <div class="actions">
+                <a class="directions" target="_blank" rel="noopener"
+                   href="https://www.google.com/maps/search/?api=1&query=HDFC+Bank+ATM+Sri+Krishna+Complex+New+LIC+Office+Road+Chitradurga">
+                    Get Directions
+                </a>
+            </div>
+        </article>
+
+        <article class="card">
+            <span class="tag">ICICI Bank</span>
+            <h2>ICICI Bank ATM – Vijayanagar</h2>
+            <p><strong>Address:</strong> Sri Pallaki Complex, SBM Road, Vijayanagar, Chitradurga, Karnataka – 577501.</p>
+            <p><strong>Bank contact:</strong> 1800 1080</p>
+            <div class="actions">
+                <a class="directions" target="_blank" rel="noopener"
+                   href="https://www.google.com/maps/search/?api=1&query=ICICI+Bank+ATM+Sri+Pallaki+Complex+SBM+Road+Vijayanagar+Chitradurga">
+                    Get Directions
+                </a>
+            </div>
+        </article>
+
+        <article class="card">
+            <span class="tag">Federal Bank</span>
+            <h2>Federal Bank ATM cum CDM</h2>
+            <p><strong>Address:</strong> Ground Floor, Vasavi Mahal Road, near Sangeetha Gadgets, Vijayanagar, Chitradurga, Karnataka – 577501.</p>
+            <p><strong>Bank contact:</strong> 1800 425 1199</p>
+            <div class="actions">
+                <a class="directions" target="_blank" rel="noopener"
+                   href="https://www.google.com/maps/search/?api=1&query=Federal+Bank+ATM+Vasavi+Mahal+Road+Chitradurga">
+                    Get Directions
+                </a>
+            </div>
+        </article>
+
+        <article class="card">
+            <span class="tag">Karnataka Bank</span>
+            <h2>Karnataka Bank ATM – PB Road</h2>
+            <p><strong>Address:</strong> PB Road, opposite KSRTC Bus Stand, Nehru Nagar, Chitradurga, Karnataka – 577501.</p>
+            <p><strong>Bank contact:</strong> 1800 425 1444</p>
+            <div class="actions">
+                <a class="directions" target="_blank" rel="noopener"
+                   href="https://www.google.com/maps/search/?api=1&query=Karnataka+Bank+ATM+opposite+KSRTC+Bus+Stand+PB+Road+Chitradurga">
+                    Get Directions
+                </a>
+            </div>
+        </article>
+
+        <article class="card">
+            <span class="tag">Punjab National Bank</span>
+            <h2>PNB ATM – Kelogate</h2>
+            <p><strong>Address:</strong> Ward No. 5, 5th Block, B D Road, Kelogate, Chitradurga, Karnataka – 577501.</p>
+            <p><strong>Bank contact:</strong> 1800 1800</p>
+            <div class="actions">
+                <a class="directions" target="_blank" rel="noopener"
+                   href="https://www.google.com/maps/search/?api=1&query=Punjab+National+Bank+ATM+Kelogate+BD+Road+Chitradurga">
+                    Get Directions
+                </a>
+                <a class="details" target="_blank" rel="noopener"
+                   href="https://locate.pnb.bank.in/location/karnataka/chitradurga">
+                    Bank Locator
+                </a>
+            </div>
+        </article>
+
+        <article class="card">
+            <span class="tag">Chitradurga DCC Bank</span>
+            <h2>DCC Bank ATM – Extension Branch</h2>
+            <p><strong>Address:</strong> Head Office premises, D C Office Road, Chitradurga, Karnataka – 577501.</p>
+            <p><strong>Bank contact:</strong> 08194 222546</p>
+            <div class="actions">
+                <a class="directions" target="_blank" rel="noopener"
+                   href="https://www.google.com/maps/search/?api=1&query=Chitradurga+District+Cooperative+Central+Bank+DC+Office+Road+Chitradurga">
+                    Get Directions
+                </a>
+                <a class="details" target="_blank" rel="noopener"
+                   href="https://www.chitradurgadcc.bank.in/atm">
+                    Bank ATM Details
+                </a>
+            </div>
+        </article>
+
+    </section>
+
+    <div id="noResults">
+        No matching ATM found. Try another bank name or area.
+    </div>
+
+    <section class="note">
+        <strong>Important:</strong>
+        Locations and contact details are compiled from bank locator
+        pages and map listings. ATM access, cash availability and
+        operating status can change. Please confirm with the bank
+        or map listing before travelling. Never share your ATM PIN,
+        OTP or CVV with anyone.
+    </section>
+
+    <a class="back" href="/">← Back to Dashboard</a>
+
+</main>
+
+<footer>
+    © 2026 SmartTour | Explore Chitradurga
+</footer>
+
+<script>
+    const search = document.getElementById('atmSearch');
+    const cards = [...document.querySelectorAll('.card')];
+    const noResults = document.getElementById('noResults');
+
+    search.addEventListener('input', () => {
+        const term = search.value.trim().toLowerCase();
+        let visible = 0;
+
+        cards.forEach(card => {
+            const match = card.innerText.toLowerCase().includes(term);
+
+            card.style.display = match ? 'flex' : 'none';
+
+            if (match) visible++;
+        });
+
+        noResults.style.display = visible ? 'none' : 'block';
+    });
+</script>
+
+</body>
+</html>
