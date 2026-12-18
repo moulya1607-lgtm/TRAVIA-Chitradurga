@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food & Restaurants | SmartTour Chitradurga</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #f5f7f3;
+            color: #26352c;
+        }
+
+        header {
+            background: linear-gradient(120deg, #14532d, #228b50);
+            color: white;
+            padding: 35px 7%;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 25px;
+            background: rgba(255,255,255,0.18);
+            padding: 10px 18px;
+            border-radius: 8px;
+        }
+
+        header h1 {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 15px;
+            opacity: 0.9;
+        }
+
+        .container {
+            width: 86%;
+            margin: 35px auto;
+        }
+
+        .intro {
+            margin-bottom: 25px;
+        }
+
+        .intro h2 {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .intro p {
+            color: #6c786f;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 15px 18px;
+            border: 1px solid #dce4dc;
+            border-radius: 10px;
+            outline: none;
+            font-size: 15px;
+            margin: 20px 0;
+            background: white;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .filters button {
+            padding: 10px 19px;
+            border: 1px solid #23834c;
+            background: white;
+            color: #176238;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .filters button.active,
+        .filters button:hover {
+            background: #176238;
+            color: white;
+        }
+
+        .restaurant-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 23px;
+        }
+
+        .restaurant-card {
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+            transition: 0.25s;
+            border: 1px solid #edf0ed;
+        }
+
+        .restaurant-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+        }
+
+        .card-top {
+            height: 105px;
+            background: linear-gradient(120deg, #dff3e4, #bce7c8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .category {
+            display: inline-block;
+            background: #e7f5e9;
+            color: #176238;
+            padding: 5px 10px;
+            font-size: 11px;
+            border-radius: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .card-content h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: #203d2b;
+        }
+
+        .details {
+            font-size: 13px;
+            color: #66736a;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .details strong {
+            color: #344b3a;
+        }
+
+        .actions {
+            display: flex;
+            gap: 9px;
+            margin-top: 12px;
+        }
+
+        .actions a {
+            flex: 1;
+            text-align: center;
+            padding: 10px 5px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .call {
+            background: #e6f4e9;
+            color: #176238;
+        }
+
+        .map {
+            background: #176238;
+            color: white;
+        }
+
+        .notice {
+            margin-top: 35px;
+            padding: 17px;
+            background: #fff8e6;
+            border-left: 4px solid #e5a52e;
+            border-radius: 8px;
+            color: #72551e;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        footer {
+            margin-top: 50px;
+            padding: 22px;
+            text-align: center;
+            background: #174d2d;
+            color: white;
+            font-size: 13px;
+        }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            color: #777;
+            grid-column: 1 / -1;
+        }
+
+        @media(max-width: 950px) {
+            .restaurant-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            .restaurant-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                width: 92%;
+            }
+
+            header h1 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="/" class="back">← Back to Dashboard</a>
+    <h1>🍽️ Food & Restaurants</h1>
+    <p>Discover restaurants, cafes and delicious local food in Chitradurga.</p>
+</header>
+
+<div class="container">
+
+    <div class="intro">
+        <h2>Explore Places to Eat</h2>
+        <p>Find restaurants for breakfast, lunch, dinner and refreshments.</p>
+    </div>
+
+    <input
+        type="text"
+        id="searchInput"
+        class="search-box"
+        placeholder="Search restaurant, food type or location..."
+        onkeyup="filterRestaurants()"
+    >
+
+    <div class="filters">
+        <button class="active" onclick="filterCategory('all', this)">All</button>
+        <button onclick="filterCategory('veg', this)">Pure Veg</button>
+        <button onclick="filterCategory('family', this)">Family Restaurants</button>
+        <button onclick="filterCategory('cafe', this)">Cafes</button>
+        <button onclick="filterCategory('local', this)">Local Food</button>
+        <button onclick="filterCategory('highway', this)">Highway Restaurants</button>
+    </div>
+
+    <div class="restaurant-grid" id="restaurantGrid">
+
+        <!-- PURE VEG -->
+
+        <div class="restaurant-card" data-category="veg">
+            <div class="card-top">🥗</div>
+            <div class="card-content">
+                <span class="category">PURE VEG</span>
+                <h3>Prasadam</h3>
+                <div class="details">
+                    📍 B D Road, near Ambedkar Circle<br>
+                    🍴 South Indian, North Indian<br>
+                    💰 Approx. ₹150–₹350/person<br>
+                    📞 +91 95915 66636
+                </div>
+                <div class="actions">
+                    <a class="call" href="tel:+919591566636">Call</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=Prasadam+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="restaurant-card" data-category="veg">
+            <div class="card-top">🍛</div>
+            <div class="card-content">
+                <span class="category">PURE VEG</span>
+                <h3>Upadhya Veg</h3>
+                <div class="details">
+                    📍 NH 48, near Galli Anjaneya Temple<br>
+                    🍴 South Indian, Breakfast, Meals<br>
+                    💰 Approx. ₹100–₹250/person<br>
+                    📞 +91 82772 53638
+                </div>
+                <div class="actions">
+                    <a class="call" href="tel:+918277253638">Call</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=Upadhya+Veg+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="restaurant-card" data-category="veg">
+            <div class="card-top">🍽️</div>
+            <div class="card-content">
+                <span class="category">PURE VEG</span>
+                <h3>Sukhasagar Veg</h3>
+                <div class="details">
+                    📍 Ring Road, Chitradurga<br>
+                    🍴 South Indian, North Indian, Chinese<br>
+                    💰 Approx. ₹120–₹300/person<br>
+                    📞 +91 99162 43779
+                </div>
+                <div class="actions">
+                    <a class="call" href="tel:+919916243779">Call</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=Sukhasagar+Veg+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="restaurant-card" data-category="veg">
+            <div class="card-top">🥘</div>
+            <div class="card-content">
+                <span class="category">PURE VEG</span>
+                <h3>Paakashala</h3>
+                <div class="details">
+                    📍 NH 48, Gonuru area<br>
+                    🍴 South Indian, North Indian, Chinese<br>
+                    💰 Approx. ₹200–₹400/person<br>
+                    📞 +91 77955 56894
+                </div>
+                <div class="actions">
+                    <a class="call" href="tel:+917795556894">Call</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=Paakashala+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="restaurant-card" data-category="veg">
+            <div class="card-top">☕</div>
+            <div class="card-content">
+                <span class="category">PURE VEG</span>
+                <h3>Sri Lakshmi Bhavan Tiffin Room</h3>
+                <div class="details">
+                    📍 Chickpet, near Aanebagilu<br>
+                    🍴 Dosa, Idli, Vada, South Indian Tiffin<br>
+                    💰 Approx. ₹60–₹180/person<br>
+                    📞 08194-222479
+                </div>
+                <div class="actions">
+                    <a class="call" href="tel:08194222479">Call</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=Sri+Lakshmi+Bhavan+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="restaurant-card" data-category="veg">
+            <div class="card-top">🍱</div>
+            <div class="card-content">
+                <span class="category">PURE VEG</span>
+                <h3>Manjushree Mane Ruchi</h3>
+                <div class="details">
+                    📍 Doddapete Main Road<br>
+                    🍴 Dosa, Idli, Vada, Local Breakfast<br>
+                    💰 Approx. ₹70–₹180/person<br>
+                    📞 +91 98863 38850
+                </div>
+                <div class="actions">
+                    <a class="call" href="tel:+919886338850">Call</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=Manjushree+Mane+Ruchi+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAMILY RESTAURANTS -->
+
+        <div class="restaurant-card" data-category="family">
+            <div class="card-top">🍽️</div>
+            <div class="card-content">
+                <span class="category">FAMILY RESTAURANT</span>
+                <h3>Hotel Bamboo Tree</h3>
+                <div class="details">
+                    📍 NH Service Road, Chitradurga<br>
+                    🍴 North Indian, Chinese, Vegetarian options<br>
+                    💰 Approx. ₹200–₹400/person<br>
+                    📞 +91 70228 77420
+                </div>
+                <div class="actions">
+                    <a class="call" href="tel:+917022877420">Call</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=Hotel+Bamboo+Tree+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="restaurant-card" data-category="family">
+            <div class="card-top">🍴</div>
+            <div class="card-content">
+                <span class="category">FAMILY RESTAURANT</span>
+                <h3>Sri Shiva Sagara</h3>
+                <div class="details">
+                    📍 VP Extension, 1st Cross Road<br>
+                    🍴 Multi-cuisine<br>
+                    💰 Approx. ₹200–₹400/person<br>
+                    📞 +91 73535 55501
+                </div>
+                <div class="actions">
+                    <a class="call" href="tel:+917353555501">Call</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=Sri+Shiva+Sagara+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="restaurant-card" data-category="family">
+            <div class="card-top">🍲</div>
+            <div class="card-content">
+                <span class="category">FAMILY RESTAURANT</span>
+                <h3>Sathvam Family Restaurant</h3>
+                <div class="details">
+                    📍 VP Extension, 3rd Cross<br>
+                    🍴 North Indian, Chinese, South Indian<br>
+                    💰 Approx. ₹150–₹350/person<br>
+                    📞 Contact not verified
+                </div>
+                <div class="actions">
+                    <a class="call" href="https://www.google.com/maps/search/?api=1&query=Sathvam+Family+Restaurant+Chitradurga" target="_blank">Contact</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=Sathvam+Family+Restaurant+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="restaurant-card" data-category="family">
+            <div class="card-top">🍛</div>
+            <div class="card-content">
+                <span class="category">FAMILY RESTAURANT</span>
+                <h3>Nimmi's Kitchen</h3>
+                <div class="details">
+                    📍 Hanumantha Nagara<br>
+                    🍴 North Indian, Chinese, Fast Food<br>
+                    💰 Approx. ₹150–₹350/person<br>
+                    📞 Contact not verified
+                </div>
+                <div class="actions">
+                    <a class="call" href="https://www.google.com/maps/search/?api=1&query=Nimmis+Kitchen+Chitradurga" target="_blank">Contact</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=Nimmis+Kitchen+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="restaurant-card" data-category="family">
+            <div class="card-top">🍗</div>
+            <div class="card-content">
+                <span class="category">FAMILY RESTAURANT</span>
+                <h3>Ruchi's Family Restaurant</h3>
+                <div class="details">
+                    📍 Chitradurga<br>
+                    🍴 Family dining<br>
+                    💰 Approx. ₹150–₹350/person<br>
+                    📞 Contact not verified
+                </div>
+                <div class="actions">
+                    <a class="call" href="https://www.google.com/maps/search/?api=1&query=Ruchis+Family+Restaurant+Chitradurga" target="_blank">Contact</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=Ruchis+Family+Restaurant+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- CAFES -->
+
+        <div class="restaurant-card" data-category="cafe">
+            <div class="card-top">☕</div>
+            <div class="card-content">
+                <span class="category">CAFE</span>
+                <h3>Vintage Cafe</h3>
+                <div class="details">
+                    📍 Bank Colony, near Sarojabai Kalyana Mantapa<br>
+                    🍴 Coffee, Shakes, Pizza, Sandwiches, Momos<br>
+                    💰 Approx. ₹100–₹300/person<br>
+                    📞 Contact not verified
+                </div>
+                <div class="actions">
+                    <a class="call" href="https://www.google.com/maps/search/?api=1&query=Vintage+Cafe+Chitradurga" target="_blank">Contact</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=Vintage+Cafe+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="restaurant-card" data-category="cafe">
+            <div class="card-top">🥤</div>
+            <div class="card-content">
+                <span class="category">CAFE</span>
+                <h3>Surya Cafe</h3>
+                <div class="details">
+                    📍 NH Service Road, IUDP Layout<br>
+                    🍴 Snacks, Tea, Coffee<br>
+                    💰 Approx. ₹50–₹150/person<br>
+                    📞 Contact not verified
+                </div>
+                <div class="actions">
+                    <a class="call" href="https://www.google.com/maps/search/?api=1&query=Surya+Cafe+Chitradurga" target="_blank">Contact</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=Surya+Cafe+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="restaurant-card" data-category="cafe">
+            <div class="card-top">🍰</div>
+            <div class="card-content">
+                <span class="category">CAFE</span>
+                <h3>Memories – The Sky Bistro and Cafe</h3>
+                <div class="details">
+                    📍 B D Road, Chitradurga<br>
+                    🍴 Cafe food and refreshments<br>
+                    💰 Approx. ₹100–₹300/person<br>
+                    📞 Contact not verified
+                </div>
+                <div class="actions">
+                    <a class="call" href="https://www.google.com/maps/search/?api=1&query=Memories+Sky+Bistro+Cafe+Chitradurga" target="_blank">Contact</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=Memories+Sky+Bistro+Cafe+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="restaurant-card" data-category="cafe">
+            <div class="card-top">🍵</div>
+            <div class="card-content">
+                <span class="category">CAFE</span>
+                <h3>Upadhya Cafe</h3>
+                <div class="details">
+                    📍 Basaveshwar Nagar<br>
+                    🍴 Coffee, Tea and Snacks<br>
+                    💰 Approx. ₹50–₹150/person<br>
+                    📞 Contact not verified
+                </div>
+                <div class="actions">
+                    <a class="call" href="https://www.google.com/maps/search/?api=1&query=Upadhya+Cafe+Chitradurga" target="_blank">Contact</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=Upadhya+Cafe+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- LOCAL FOOD -->
+
+        <div class="restaurant-card" data-category="local">
+            <div class="card-top">🥞</div>
+            <div class="card-content">
+                <span class="category">LOCAL FOOD</span>
+                <h3>Sri Lakshmi Tiffin Centre</h3>
+                <div class="details">
+                    📍 Kelagote Road, near Akashvani<br>
+                    🍴 South Indian Breakfast and Tiffin<br>
+                    💰 Approx. ₹40–₹120/person<br>
+                    📞 Contact not verified
+                </div>
+                <div class="actions">
+                    <a class="call" href="https://www.google.com/maps/search/?api=1&query=Sri+Lakshmi+Tiffin+Centre+Chitradurga" target="_blank">Contact</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=Sri+Lakshmi+Tiffin+Centre+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="restaurant-card" data-category="local">
+            <div class="card-top">🍚</div>
+            <div class="card-content">
+                <span class="category">LOCAL FOOD</span>
+                <h3>Karibasaveshvara Khanavali</h3>
+                <div class="details">
+                    📍 Doddapete Main Road, Chickpet<br>
+                    🍴 Karnataka-style meals<br>
+                    💰 Approx. ₹80–₹180/person<br>
+                    📞 Contact not verified
+                </div>
+                <div class="actions">
+                    <a class="call" href="https://www.google.com/maps/search/?api=1&query=Karibasaveshvara+Khanavali+Chitradurga" target="_blank">Contact</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=Karibasaveshvara+Khanavali+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="restaurant-card" data-category="local">
+            <div class="card-top">🥘</div>
+            <div class="card-content">
+                <span class="category">LOCAL FOOD</span>
+                <h3>Sri Devi Rotti Corner</h3>
+                <div class="details">
+                    📍 B D Road, Vijayanagar<br>
+                    🍴 Rotti and local food<br>
+                    💰 Approx. ₹60–₹150/person<br>
+                    📞 Contact not verified
+                </div>
+                <div class="actions">
+                    <a class="call" href="https://www.google.com/maps/search/?api=1&query=Sri+Devi+Rotti+Corner+Chitradurga" target="_blank">Contact</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=Sri+Devi+Rotti+Corner+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- HIGHWAY RESTAURANTS -->
+
+        <div class="restaurant-card" data-category="highway">
+            <div class="card-top">🚗</div>
+            <div class="card-content">
+                <span class="category">HIGHWAY RESTAURANT</span>
+                <h3>UTSAV DINE</h3>
+                <div class="details">
+                    📍 Shivamogga–Chitradurga Road<br>
+                    🍴 South Indian, North Indian, Vegetarian<br>
+                    💰 Approx. ₹150–₹300/person<br>
+                    📞 094490 25111
+                </div>
+                <div class="actions">
+                    <a class="call" href="tel:09449025111">Call</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=Utsav+Dine+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="restaurant-card" data-category="highway">
+            <div class="card-top">🛣️</div>
+            <div class="card-content">
+                <span class="category">HIGHWAY RESTAURANT</span>
+                <h3>Paakashala</h3>
+                <div class="details">
+                    📍 NH 48, Gonuru area<br>
+                    🍴 Pure Veg, Multi-cuisine<br>
+                    💰 Approx. ₹200–₹400/person<br>
+                    📞 +91 77955 56894
+                </div>
+                <div class="actions">
+                    <a class="call" href="tel:+917795556894">Call</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=Paakashala+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="restaurant-card" data-category="highway">
+            <div class="card-top">🍴</div>
+            <div class="card-content">
+                <span class="category">HIGHWAY RESTAURANT</span>
+                <h3>Upadhya Veg</h3>
+                <div class="details">
+                    📍 Bengaluru–Pune Highway, Chitradurga<br>
+                    🍴 Pure Veg, South Indian<br>
+                    💰 Approx. ₹100–₹250/person<br>
+                    📞 +91 82772 53638
+                </div>
+                <div class="actions">
+                    <a class="call" href="tel:+918277253638">Call</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=Upadhya+Veg+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="no-results" id="noResults">
+            No restaurants found. Try another search.
+        </div>
+
+    </div>
+
+    <div class="notice">
+        <strong>Note:</strong> Food prices are approximate estimates and may change.
+        Contact numbers are included where available from listings. Some restaurants
+        do not have a verified public phone number. Please confirm details, opening
+        hours and prices before visiting.
+    </div>
+
+</div>
+
+<footer>
+    © 2026 SmartTour | Explore Chitradurga
+</footer>
+
+<script>
+    let selectedCategory = "all";
+
+    function filterCategory(category, button) {
+        selectedCategory = category;
+
+        document.querySelectorAll(".filters button").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+        filterRestaurants();
+    }
+
+    function filterRestaurants() {
+        let search = document.getElementById("searchInput")
+            .value.toLowerCase();
+
+        let cards = document.querySelectorAll(".restaurant-card");
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+            let category = card.dataset.category;
+            let text = card.innerText.toLowerCase();
+
+            let categoryMatch =
+                selectedCategory === "all" ||
+                category === selectedCategory;
+
+            let searchMatch = text.includes(search);
+
+            if (categoryMatch && searchMatch) {
+                card.style.display = "block";
+                visibleCount++;
+            } else {
+                card.style.display = "none";
+            }
+        });
+
+        document.getElementById("noResults").style.display =
+            visibleCount === 0 ? "block" : "none";
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartTour | Hotels & Stays</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #263238;
+        }
+
+        header {
+            background: linear-gradient(120deg, #173f35, #27845e);
+            color: white;
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        header h1 {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        header p {
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .intro {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        .search {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .filters button {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 7px;
+            background: #e5f2e9;
+            color: #176044;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .filters button.active,
+        .filters button:hover {
+            background: #176044;
+            color: white;
+        }
+
+        .section-title {
+            color: #176044;
+            margin: 30px 0 20px;
+            font-size: 25px;
+        }
+
+        .hotel-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .hotel-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            border-top: 4px solid #26966a;
+            box-shadow: 0 3px 12px #0000000d;
+            transition: 0.2s;
+        }
+
+        .hotel-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .category {
+            display: inline-block;
+            background: #e5f5eb;
+            color: #176044;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .hotel-card h3 {
+            color: #176044;
+            margin: 13px 0;
+            font-size: 19px;
+        }
+
+        .hotel-card p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 6px 0;
+        }
+
+        .budget {
+            color: #d87523 !important;
+            font-size: 16px !important;
+            font-weight: bold;
+            margin-top: 12px !important;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .actions a {
+            text-decoration: none;
+            padding: 9px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .call {
+            background: #176044;
+            color: white;
+        }
+
+        .map {
+            background: #fff0df;
+            color: #b45c16;
+        }
+
+        .note {
+            background: #fff5e8;
+            padding: 22px;
+            border-radius: 10px;
+            margin-top: 35px;
+            line-height: 1.8;
+        }
+
+        .back {
+            display: inline-block;
+            margin: 30px 0;
+            background: #176044;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 7px;
+            text-decoration: none;
+        }
+
+        footer {
+            background: #173f35;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        #noResults {
+            display: none;
+            background: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        @media(max-width: 900px) {
+            .hotel-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            .hotel-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🏨 Hotels & Stays in Chitradurga</h1>
+    <p>Find comfortable accommodation for your Chitradurga visit.</p>
+</header>
+
+<div class="container">
+
+    <!-- BACK TO DASHBOARD BUTTON AT TOP -->
+    <a href="/" class="back">← Back to Dashboard</a>
+
+    <div class="intro">
+        <h2>Find Your Perfect Stay</h2>
+        <p>
+            Explore hotels, budget lodges and other accommodation
+            options in Chitradurga. Compare estimated room prices,
+            contact properties and find directions.
+        </p>
+    </div>
+
+    <input
+        type="text"
+        class="search"
+        id="searchInput"
+        placeholder="🔍 Search accommodation..."
+    >
+
+    <div class="filters">
+        <button class="active" onclick="filterHotels('all',this)">All Stays</button>
+        <button onclick="filterHotels('Hotel',this)">Hotels</button>
+        <button onclick="filterHotels('Lodge',this)">Lodges</button>
+        <button onclick="filterHotels('Resort',this)">Resorts</button>
+    </div>
+
+    <h2 class="section-title">🏨 Hotels</h2>
+
+    <div class="hotel-grid">
+
+        <div class="hotel-card" data-category="Hotel">
+            <span class="category">Hotel</span>
+            <h3>Hotel Mayura Durg</h3>
+            <p><b>Location:</b> Opposite Chitradurga Fort</p>
+            <p><b>Contact:</b> 8970656600</p>
+            <p class="budget">₹2,100 – ₹4,000 / night</p>
+            <div class="actions">
+                <a class="call" href="tel:8970656600">Call</a>
+                <a class="map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Hotel+Mayura+Durg+Chitradurga">Directions</a>
+            </div>
+        </div>
+
+        <div class="hotel-card" data-category="Hotel">
+            <span class="category">Hotel</span>
+            <h3>Hotel Aishwarya Fort</h3>
+            <p><b>Location:</b> Turuvanur Road, near RTO Office</p>
+            <p><b>Contact:</b> 9620537978 / 08194-231823</p>
+            <p class="budget">₹1,500 – ₹3,500 / night</p>
+            <div class="actions">
+                <a class="call" href="tel:9620537978">Call</a>
+                <a class="map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Hotel+Aishwarya+Fort+Chitradurga">Directions</a>
+            </div>
+        </div>
+
+        <div class="hotel-card" data-category="Hotel">
+            <span class="category">Hotel</span>
+            <h3>Hotel Durgadasiri</h3>
+            <p><b>Location:</b> Turuvanur Road, near RTO Office</p>
+            <p><b>Contact:</b> 08194-231166 / 9164060633</p>
+            <p class="budget">₹2,300 – ₹5,200 / night</p>
+            <div class="actions">
+                <a class="call" href="tel:08194231166">Call</a>
+                <a class="map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Hotel+Durgadasiri+Chitradurga">Directions</a>
+            </div>
+        </div>
+
+        <div class="hotel-card" data-category="Hotel">
+            <span class="category">Hotel</span>
+            <h3>Hotel Amogha International</h3>
+            <p><b>Location:</b> Santemaidan Road</p>
+            <p><b>Contact:</b> 08194-227062 / 227063</p>
+            <p class="budget">₹800 – ₹2,000 / night</p>
+            <div class="actions">
+                <a class="call" href="tel:08194227062">Call</a>
+                <a class="map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Amogha+International+Hotel+Chitradurga">Directions</a>
+            </div>
+        </div>
+
+        <div class="hotel-card" data-category="Hotel">
+            <span class="category">Hotel</span>
+            <h3>Hotel Ravi Mayur</h3>
+            <p><b>Location:</b> NH 4, Chitradurga</p>
+            <p><b>Contact:</b> 9480333444</p>
+            <p class="budget">₹900 – ₹1,800 / night</p>
+            <div class="actions">
+                <a class="call" href="tel:9480333444">Call</a>
+                <a class="map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Hotel+Ravi+Mayur+Chitradurga">Directions</a>
+            </div>
+        </div>
+
+        <div class="hotel-card" data-category="Hotel">
+            <span class="category">Hotel</span>
+            <h3>Hotel Naveen Regency</h3>
+            <p><b>Location:</b> NH 4 Bypass, near RTO</p>
+            <p><b>Contact:</b> 7406666669</p>
+            <p class="budget">₹1,000 – ₹3,500 / night</p>
+            <div class="actions">
+                <a class="call" href="tel:7406666669">Call</a>
+                <a class="map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Hotel+Naveen+Regency+Chitradurga">Directions</a>
+            </div>
+        </div>
+
+        <div class="hotel-card" data-category="Hotel">
+            <span class="category">Hotel</span>
+            <h3>Hotel Aishwarya Naveen</h3>
+            <p><b>Location:</b> Chitradurga</p>
+            <p><b>Contact:</b> 9380321718</p>
+            <p class="budget">₹1,500 – ₹3,500 / night</p>
+            <div class="actions">
+                <a class="call" href="tel:9380321718">Call</a>
+                <a class="map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Hotel+Aishwarya+Naveen+Chitradurga">Directions</a>
+            </div>
+        </div>
+
+        <div class="hotel-card" data-category="Hotel">
+            <span class="category">Hotel</span>
+            <h3>Sai Comforts</h3>
+            <p><b>Location:</b> Chitradurga</p>
+            <p><b>Contact:</b> 9449382679</p>
+            <p class="budget">₹1,000 – ₹2,200 / night</p>
+            <div class="actions">
+                <a class="call" href="tel:9449382679">Call</a>
+                <a class="map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Sai+Comforts+Chitradurga">Directions</a>
+            </div>
+        </div>
+
+        <div class="hotel-card" data-category="Hotel">
+            <span class="category">Hotel</span>
+            <h3>Myspace Chindanur Comforts</h3>
+            <p><b>Location:</b> Bank Colony, Turuvanur Road</p>
+            <p><b>Contact:</b> 9380653157</p>
+            <p class="budget">₹1,200 – ₹2,500 / night</p>
+            <div class="actions">
+                <a class="call" href="tel:9380653157">Call</a>
+                <a class="map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Myspace+Chindanur+Comforts+Chitradurga">Directions</a>
+            </div>
+        </div>
+
+        <div class="hotel-card" data-category="Hotel">
+            <span class="category">Hotel</span>
+            <h3>MySpace Hotel JMR</h3>
+            <p><b>Location:</b> Mahaveer Nagar, B.D. Road</p>
+            <p><b>Contact:</b> 9008531359</p>
+            <p class="budget">₹1,200 – ₹2,500 / night</p>
+            <div class="actions">
+                <a class="call" href="tel:9008531359">Call</a>
+                <a class="map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=MySpace+Hotel+JMR+Chitradurga">Directions</a>
+            </div>
+        </div>
+
+        <div class="hotel-card" data-category="Hotel">
+            <span class="category">Hotel</span>
+            <h3>GBT Comforts</h3>
+            <p><b>Location:</b> Chitradurga</p>
+            <p><b>Contact:</b> 8904958762</p>
+            <p class="budget">₹900 – ₹2,000 / night</p>
+            <div class="actions">
+                <a class="call" href="tel:8904958762">Call</a>
+                <a class="map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=GBT+Comforts+Chitradurga">Directions</a>
+            </div>
+        </div>
+
+        <div class="hotel-card" data-category="Hotel">
+            <span class="category">Hotel</span>
+            <h3>Jagalur Mahalingappa Comforts</h3>
+            <p><b>Location:</b> Chitradurga</p>
+            <p><b>Contact:</b> 9901871199</p>
+            <p class="budget">₹2,000 – ₹2,500 / night</p>
+            <div class="actions">
+                <a class="call" href="tel:9901871199">Call</a>
+                <a class="map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Jagalur+Mahalingappa+Comforts+Chitradurga">Directions</a>
+            </div>
+        </div>
+
+        <div class="hotel-card" data-category="Hotel">
+            <span class="category">Hotel</span>
+            <h3>Nanda Comfort</h3>
+            <p><b>Location:</b> Chitradurga</p>
+            <p><b>Contact:</b> 9980129658</p>
+            <p class="budget">₹2,000 – ₹4,500 / night</p>
+            <div class="actions">
+                <a class="call" href="tel:9980129658">Call</a>
+                <a class="map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Nanda+Comfort+Chitradurga">Directions</a>
+            </div>
+        </div>
+
+        <div class="hotel-card" data-category="Hotel">
+            <span class="category">Hotel</span>
+            <h3>OJAS Hotel</h3>
+            <p><b>Location:</b> Chitradurga</p>
+            <p><b>Contact:</b> Not verified</p>
+            <p class="budget">₹1,100 – ₹1,700 / night</p>
+            <div class="actions">
+                <a class="map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=OJAS+Hotel+Chitradurga">Directions</a>
+            </div>
+        </div>
+
+        <div class="hotel-card" data-category="Hotel">
+            <span class="category">Hotel</span>
+            <h3>BIG BOSS Hotel</h3>
+            <p><b>Location:</b> Chitradurga</p>
+            <p><b>Contact:</b> 8867754431</p>
+            <p class="budget">₹1,400 – ₹4,200 / night</p>
+            <div class="actions">
+                <a class="call" href="tel:8867754431">Call</a>
+                <a class="map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Big+Boss+Hotel+Chitradurga">Directions</a>
+            </div>
+        </div>
+
+    </div>
+
+    <h2 class="section-title">🛏️ Budget Lodges</h2>
+
+    <div class="hotel-grid">
+
+        <div class="hotel-card" data-category="Lodge">
+            <span class="category">Lodge</span>
+            <h3>Vasishta Deluxe Lodge</h3>
+            <p><b>Location:</b> B.D. Road, near Government Hospital</p>
+            <p><b>Contact:</b> 08194-24010 / 24386</p>
+            <p class="budget">₹400 – ₹1,200 / night</p>
+            <div class="actions">
+                <a class="call" href="tel:0819424010">Call</a>
+                <a class="map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Vasishta+Deluxe+Lodge+Chitradurga">Directions</a>
+            </div>
+        </div>
+
+        <div class="hotel-card" data-category="Lodge">
+            <span class="category">Lodge</span>
+            <h3>Mourya Deluxe Lodge</h3>
+            <p><b>Location:</b> Santhe Bagilu Road</p>
+            <p><b>Contact:</b> 08194-224448 / 8722217277</p>
+            <p class="budget">₹500 – ₹1,200 / night</p>
+            <div class="actions">
+                <a class="call" href="tel:08194224448">Call</a>
+                <a class="map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Mourya+Deluxe+Lodge+Chitradurga">Directions</a>
+            </div>
+        </div>
+
+        <div class="hotel-card" data-category="Lodge">
+            <span class="category">Lodge</span>
+            <h3>Dwaraka Inn Lodge</h3>
+            <p><b>Location:</b> Chitradurga</p>
+            <p><b>Contact:</b> 6364323760</p>
+            <p class="budget">₹1,300 – ₹1,800 / night</p>
+            <div class="actions">
+                <a class="call" href="tel:6364323760">Call</a>
+                <a class="map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Dwaraka+Inn+Lodge+Chitradurga">Directions</a>
+            </div>
+        </div>
+
+        <div class="hotel-card" data-category="Lodge">
+            <span class="category">Lodge</span>
+            <h3>Dayanand Residency</h3>
+            <p><b>Location:</b> KHB Colony, Challakere Road</p>
+            <p><b>Contact:</b> 8867728702</p>
+            <p class="budget">₹1,800 – ₹4,500 / night</p>
+            <div class="actions">
+                <a class="call" href="tel:8867728702">Call</a>
+                <a class="map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Dayanand+Residency+Chitradurga">Directions</a>
+            </div>
+        </div>
+
+        <div class="hotel-card" data-category="Lodge">
+            <span class="category">Lodge</span>
+            <h3>Yatri Nivas</h3>
+            <p><b>Location:</b> Vidyanagar</p>
+            <p><b>Contact:</b> 08194-228366</p>
+            <p class="budget">₹400 – ₹900 / night</p>
+            <div class="actions">
+                <a class="call" href="tel:08194228366">Call</a>
+                <a class="map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Yatri+Nivas+Chitradurga">Directions</a>
+            </div>
+        </div>
+
+        <div class="hotel-card" data-category="Lodge">
+            <span class="category">Lodge</span>
+            <h3>Shankar Lodge</h3>
+            <p><b>Location:</b> Chitradurga</p>
+            <p><b>Contact:</b> 6366296176</p>
+            <p class="budget">₹500 – ₹1,200 / night</p>
+            <div class="actions">
+                <a class="call" href="tel:6366296176">Call</a>
+                <a class="map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Shankar+Lodge+Chitradurga">Directions</a>
+            </div>
+        </div>
+
+        <div class="hotel-card" data-category="Lodge">
+            <span class="category">Lodge</span>
+            <h3>Prakash Lodge</h3>
+            <p><b>Location:</b> B.D. Road</p>
+            <p><b>Contact:</b> Not verified</p>
+            <p class="budget">₹400 – ₹900 / night</p>
+            <div class="actions">
+                <a class="map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Prakash+Lodge+Chitradurga">Directions</a>
+            </div>
+        </div>
+
+        <div class="hotel-card" data-category="Lodge">
+            <span class="category">Lodge</span>
+            <h3>Revathi Deluxe Lodge</h3>
+            <p><b>Location:</b> Church Road</p>
+            <p><b>Contact:</b> Not verified</p>
+            <p class="budget">₹400 – ₹1,000 / night</p>
+            <div class="actions">
+                <a class="map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Revathi+Deluxe+Lodge+Chitradurga">Directions</a>
+            </div>
+        </div>
+
+        <div class="hotel-card" data-category="Lodge">
+            <span class="category">Lodge</span>
+            <h3>V.G.S. Comforts</h3>
+            <p><b>Location:</b> Near KSRTC Bus Stand</p>
+            <p><b>Contact:</b> 9513399981</p>
+            <p class="budget">₹600 – ₹1,500 / night</p>
+            <div class="actions">
+                <a class="call" href="tel:9513399981">Call</a>
+                <a class="map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=VGS+Comforts+Chitradurga">Directions</a>
+            </div>
+        </div>
+
+    </div>
+
+    <h2 class="section-title">🌿 Resorts & Other Stays</h2>
+
+    <div class="hotel-grid">
+
+        <div class="hotel-card" data-category="Resort">
+            <span class="category">Resort</span>
+            <h3>Sati Vilas Resorts</h3>
+            <p><b>Location:</b> Chitradurga district</p>
+            <p><b>Contact:</b> Not verified</p>
+            <p class="budget">Estimated: ₹2,500 – ₹5,000 / night</p>
+            <div class="actions">
+                <a class="map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Sati+Vilas+Resorts+Chitradurga">Directions</a>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="noResults">
+        No accommodation found. Try another search.
+    </div>
+
+    <div class="note">
+        <h3>💡 Important Information</h3>
+        <p>• Prices are estimated per room per night, not confirmed tariffs.</p>
+        <p>• Actual prices depend on room type, season and availability.</p>
+        <p>• Contact numbers should be verified before publishing.</p>
+        <p>• Properties without verified numbers have no call button.</p>
+        <p>• SmartTour provides information only; bookings are made directly with the property.</p>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 SmartTour | Explore Chitradurga</p>
+</footer>
+
+<script>
+let selectedCategory = "all";
+
+function filterHotels(category, button) {
+    selectedCategory = category;
+
+    document.querySelectorAll(".filters button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+    applyFilters();
+}
+
+function applyFilters() {
+    const search = document.getElementById("searchInput")
+        .value.toLowerCase();
+
+    const cards = document.querySelectorAll(".hotel-card");
+    let count = 0;
+
+    cards.forEach(card => {
+        const categoryMatch =
+            selectedCategory === "all" ||
+            card.dataset.category === selectedCategory;
+
+        const searchMatch =
+            card.innerText.toLowerCase().includes(search);
+
+        if (categoryMatch && searchMatch) {
+            card.style.display = "";
+            count++;
+        } else {
+            card.style.display = "none";
+        }
+    });
+
+    document.getElementById("noResults").style.display =
+        count === 0 ? "block" : "none";
+}
+
+document.getElementById("searchInput")
+    .addEventListener("input", applyFilters);
+</script>
+
+</body>
+</html>

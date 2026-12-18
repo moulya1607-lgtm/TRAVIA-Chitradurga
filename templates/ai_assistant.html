@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartTour AI Assistant</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5ff;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #5146c8, #8775ed);
+            color: white;
+            padding: 25px;
+        }
+
+        .header h1 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 14px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 9px 15px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .chat-area {
+            padding: 25px;
+        }
+
+        .welcome {
+            background: #f2f0ff;
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            color: #39317d;
+        }
+
+        .suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0 20px;
+        }
+
+        .suggestions button {
+            border: 1px solid #d9d3ff;
+            background: #faf9ff;
+            color: #5146c8;
+            padding: 10px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .suggestions button:hover {
+            background: #5146c8;
+            color: white;
+        }
+
+        .messages {
+            height: 390px;
+            overflow-y: auto;
+            border: 1px solid #e6e6ef;
+            border-radius: 12px;
+            padding: 18px;
+            background: #fcfcff;
+            margin-bottom: 18px;
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 12px 15px;
+            border-radius: 13px;
+            margin-bottom: 14px;
+            line-height: 1.6;
+            font-size: 14px;
+            white-space: pre-line;
+        }
+
+        .bot {
+            background: #eeeaff;
+            color: #30286f;
+            border-bottom-left-radius: 3px;
+        }
+
+        .user {
+            background: #5146c8;
+            color: white;
+            margin-left: auto;
+            border-bottom-right-radius: 3px;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 10px;
+        }
+
+        .input-area input {
+            flex: 1;
+            padding: 15px;
+            border: 1px solid #d8d8e5;
+            border-radius: 10px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .input-area button {
+            border: none;
+            background: #5146c8;
+            color: white;
+            padding: 0 23px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .note {
+            margin-top: 18px;
+            font-size: 12px;
+            color: #777;
+            line-height: 1.5;
+        }
+
+        @media(max-width:600px) {
+            body { padding: 10px; }
+            .chat-area { padding: 15px; }
+            .messages { height: 350px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🤖 SmartTour AI Assistant</h1>
+        <p>Your personal tourism guide for exploring Chitradurga.</p>
+        <a href="/" class="back">← Back to Dashboard</a>
+    </div>
+
+    <div class="chat-area">
+
+        <div class="welcome">
+            <strong>Namaste! 👋 Welcome to SmartTour.</strong><br>
+            Ask me about hotels, restaurants, tourist places, coffee shops,
+            hospitals, medical shops and trip planning in Chitradurga.
+        </div>
+
+        <h3>Try asking me:</h3>
+
+        <div class="suggestions">
+            <button onclick="askQuestion('Show me hotels in Chitradurga')">🏨 Hotels</button>
+            <button onclick="askQuestion('Suggest lodges')">Lodges</button>
+            <button onclick="askQuestion('Best coffee shops')">☕ Coffee Shops</button>
+            <button onclick="askQuestion('Suggest restaurants')">🍽️ Restaurants</button>
+            <button onclick="askQuestion('Tourist places')">📍 Tourist Places</button>
+            <button onclick="askQuestion('Plan a 2 day trip')">🗓️ Trip Planner</button>
+            <button onclick="askQuestion('Show hospitals')">🏥 Hospitals</button>
+            <button onclick="askQuestion('Medical shops')">💊 Medical Shops</button>
+        </div>
+
+        <div class="messages" id="messages">
+            <div class="message bot">
+                Hello! 😊 How can I help you explore Chitradurga today?
+            </div>
+        </div>
+
+        <div class="input-area">
+            <input
+                type="text"
+                id="userInput"
+                placeholder="Ask me anything about Chitradurga..."
+            >
+            <button onclick="sendMessage()">Send ➤</button>
+        </div>
+
+        <p class="note">
+            This demonstration assistant uses predefined responses.
+            Please verify contact numbers, timings and availability before visiting.
+        </p>
+
+    </div>
+</div>
+
+<script>
+
+const topics = {
+
+    hotels: [
+        "hotel", "hotels", "stay", "stays", "accommodation",
+        "lodge", "lodges", "room", "rooms", "resort",
+        "resorts", "where can i stay", "place to stay"
+    ],
+
+    coffee: [
+        "coffee", "cafe", "cafes", "café", "tea",
+        "cappuccino", "espresso", "coffee shop", "coffee shops"
+    ],
+
+    food: [
+        "food", "restaurant", "restaurants", "eat",
+        "breakfast", "lunch", "dinner", "vegetarian",
+        "veg food", "family restaurant", "hungry", "meals"
+    ],
+
+    places: [
+        "tourist", "tourism", "places", "place",
+        "attraction", "attractions", "visit", "sightseeing",
+        "fort", "caves", "dam", "temple", "jogimatti"
+    ],
+
+    trip: [
+        "trip", "itinerary", "2 day", "two day",
+        "two days", "2 days", "plan my trip",
+        "travel plan", "tour plan"
+    ],
+
+    hospital: [
+        "hospital", "hospitals", "doctor", "doctors",
+        "healthcare", "ambulance", "emergency"
+    ],
+
+    medical: [
+        "medical shop", "medical shops", "pharmacy",
+        "pharmacies", "medicine", "medicines",
+        "medical store", "medical stores"
+    ]
+};
+
+
+function matchesTopic(question, keywords) {
+
+    return keywords.some(keyword => question.includes(keyword));
+}
+
+
+function getResponse(question) {
+
+    const q = question.toLowerCase().trim();
+
+    // GREETINGS
+
+    if (/^(hi|hello|hey|namaste|good morning|good evening)[!. ]*$/.test(q)) {
+        return "Namaste! 👋 Welcome to SmartTour Chitradurga.\n\nI can help you find hotels, coffee shops, restaurants, tourist attractions, hospitals and more. What would you like to explore?";
+    }
+
+    // THANK YOU
+
+    if (q.includes("thank")) {
+        return "You're welcome! 😊 Have a wonderful trip exploring Chitradurga!";
+    }
+
+    // WEATHER
+
+    if (q.includes("weather") || q.includes("temperature") || q.includes("rain")) {
+        return "🌤️ You can check the latest available Chitradurga weather information in the Weather section of your dashboard.";
+    }
+
+    // HOTELS AND LODGES
+
+    if (matchesTopic(q, topics.hotels)) {
+
+        return "🏨 HOTEL & STAY INFORMATION – CHITRADURGA\n\nHere are some accommodation listings available in SmartTour:\n\nHOTELS:\n• Hotel Mayura Durg\n• Hotel Aishwarya Fort\n• Hotel Durgadasiri\n• Hotel Amogha International\n• Hotel Ravi Mayur\n• Hotel Naveen Regency\n• Hotel Aishwarya Naveen\n• Sai Comforts\n• Myspace Chindanur Comforts\n• MySpace Hotel JMR\n• GBT Comforts\n• Jagalur Mahalingappa Comforts\n• Nanda Comfort\n• OJAS Hotel\n• BIG BOSS Hotel\n\nBUDGET LODGES:\n• Vasishta Deluxe Lodge\n• Mourya Deluxe Lodge\n• Dwaraka Inn Lodge\n• Dayanand Residency\n• Yatri Nivas\n• Shankar Lodge\n• Prakash Lodge\n• Revathi Deluxe Lodge\n• V.G.S. Comforts\n\nRESORT:\n• Sati Vilas Resorts\n\nVisit the Hotels & Stays page on your dashboard to see estimated budgets and contact details.";
+    }
+
+    // COFFEE AND CAFES
+
+    if (matchesTopic(q, topics.coffee)) {
+
+        return "☕ COFFEE SHOPS & CAFES IN CHITRADURGA\n\nHere are some cafe listings in SmartTour:\n\n1. Vintage Cafe\n2. Surya Cafe\n3. Memories – The Sky Bistro and Cafe\n4. Upadhya Cafe\n\nYou can explore the Restaurants page on your dashboard for more details.\n\nEnjoy your coffee! 😊";
+    }
+
+    // RESTAURANTS AND FOOD
+
+    if (matchesTopic(q, topics.food)) {
+
+        return "🍽️ RESTAURANTS IN CHITRADURGA\n\nPURE VEGETARIAN:\n• Prasadam\n• Upadhya Veg\n• Sukhasagar Veg\n• Paakashala\n• Sri Lakshmi Bhavan Tiffin Room\n• Manjushree Mane Ruchi\n\nFAMILY RESTAURANTS:\n• Hotel Bamboo Tree\n• Sri Shiva Sagara\n• Sathvam Family Restaurant\n• Nimmi's Kitchen\n• Ruchi's Family Restaurant\n\nLOCAL FOOD:\n• Sri Lakshmi Tiffin Centre\n• Karibasaveshvara Khanavali\n• Sri Devi Rotti Corner\n\nVisit the Restaurants page on your dashboard for more information.";
+    }
+
+    // TOURIST PLACES
+
+    if (matchesTopic(q, topics.places)) {
+
+        return "📍 POPULAR TOURIST PLACES IN CHITRADURGA\n\n1. Chitradurga Fort\n2. Vani Vilas Sagar Dam\n3. Chandravalli Caves\n4. Jogimatti Hills\n5. Adumalleshwara\n6. Murugha Matha\n7. Holalkere Ganesha Temple\n\nVisit the Tourist Places section on your dashboard to explore these destinations.";
+    }
+
+    // TRIP PLANNER
+
+    if (matchesTopic(q, topics.trip)) {
+
+        return "🗓️ SUGGESTED 2-DAY CHITRADURGA TRIP\n\nDAY 1:\n• Chitradurga Fort\n• Chandravalli Caves\n• Murugha Matha\n\nDAY 2:\n• Vani Vilas Sagar Dam\n• Jogimatti Hills\n• Adumalleshwara\n• Holalkere Ganesha Temple\n\nYou can also open Trip Planner from your dashboard.";
+    }
+
+    // HOSPITALS
+
+    if (matchesTopic(q, topics.hospital)) {
+
+        return "🏥 HOSPITALS IN CHITRADURGA\n\nSome hospital listings in SmartTour include:\n\n• District Government Hospital\n• Basaveshwara Medical College Hospital\n• Basappa Multispeciality Hospital\n• Akshay Global Hospital\n• Drishti Eye Hospital\n• Nethrajothi Eye Hospital\n• Disha Hospital\n• Sri Sai Narayana Hospital\n• Keerthi Hospital\n• Krishna Multispeciality Nursing Home\n\nVisit the Hospitals page on your dashboard for addresses and available contact details.\n\nAmbulance emergency: 108.";
+    }
+
+    // MEDICAL SHOPS
+
+    if (matchesTopic(q, topics.medical)) {
+
+        return "💊 MEDICAL SHOPS IN CHITRADURGA\n\nSmartTour includes listings for:\n\n• Apollo Pharmacy\n• Sri Rama Medical Emporium\n• Bhagyalakshmi Medical Stores\n• Sri Ranganatha Medicals\n• A K Medical and General Stores\n• Sri Sai Generic Medicals\n• Jan Aushadhi Kendra\n• SLV Medicare\n• Spoorthi Medicals\n\nVisit the Medical Shops page on your dashboard for more details.";
+    }
+
+    // DEFAULT RESPONSE
+
+    return "😊 Welcome to SmartTour Chitradurga!\n\nI can help you with:\n\n🏨 Hotels and Lodges\n☕ Coffee Shops and Cafes\n🍽️ Restaurants and Food\n📍 Tourist Places\n🗓️ 2-Day Trip Planning\n🏥 Hospitals\n💊 Medical Shops\n🌤️ Weather\n\nPlease ask me about any of these topics.";
+}
+
+
+function addMessage(text, type) {
+
+    const messages = document.getElementById("messages");
+
+    const message = document.createElement("div");
+
+    message.className = "message " + type;
+
+    message.textContent = text;
+
+    messages.appendChild(message);
+
+    messages.scrollTop = messages.scrollHeight;
+}
+
+
+function sendMessage() {
+
+    const input = document.getElementById("userInput");
+
+    const question = input.value.trim();
+
+    if (!question) return;
+
+    addMessage(question, "user");
+
+    input.value = "";
+
+    setTimeout(() => {
+
+        const response = getResponse(question);
+
+        addMessage(response, "bot");
+
+    }, 300);
+}
+
+
+function askQuestion(question) {
+
+    document.getElementById("userInput").value = question;
+
+    sendMessage();
+}
+
+
+document.getElementById("userInput").addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+        sendMessage();
+    }
+
+});
+
+</script>
+
+</body>
+</html>

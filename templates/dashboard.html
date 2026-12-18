@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartTour | Explore Chitradurga</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>SmartTour</h2>
+            <p>Explore Chitradurga</p>
+        </div>
+
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#places">Tourist Places</a>
+            <a href="/hotel">Hotels & Stays</a>
+            <a href="/food">Restaurants</a>
+            <a href="/medical">Medical Shops</a>
+            <a href="/hospital">Hospitals</a>
+            <a href="#map">Explore Map</a>
+            <a href="/trip-planner">Trip Planner</a>
+            <a href="/ai-assistant">AI Assistant</a>
+            <a href="/emergency">Emergency Help</a>
+            <a href="#about">About Us</a>
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="dashboard">
+
+        <header class="topbar">
+            <div>
+                <h2>Welcome to SmartTour</h2>
+                <p>Your Chitradurga Travel Guide</p>
+            </div>
+        </header>
+
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <span class="welcome-label">DISCOVER KARNATAKA</span>
+
+                <h1>Explore Chitradurga</h1>
+
+                <p>
+                    Discover historical destinations, beautiful landscapes
+                    and unforgettable experiences.
+                </p>
+
+                <div class="search-box">
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search tourist places..."
+                    >
+                    <button onclick="searchPlace()">Search</button>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CLICKABLE FEATURE CARDS -->
+        <section class="features">
+
+            <a href="#places" class="feature-card orange">
+                <img
+                    src="{{ url_for('static', filename='images/tourist_places.jpg') }}"
+                    alt="Tourist Places"
+                >
+                <h3>Tourist Places</h3>
+            </a>
+
+            <a href="/hotel" class="feature-card green">
+                <img
+                    src="{{ url_for('static', filename='images/hotel.jpg') }}"
+                    alt="Hotels"
+                >
+                <h3>Hotels & Stays</h3>
+            </a>
+
+            <a href="/food" class="feature-card yellow">
+                <img
+                    src="{{ url_for('static', filename='images/restaurant.jpg') }}"
+                    alt="Restaurants"
+                >
+                <h3>Restaurants</h3>
+            </a>
+
+            <a href="/medical" class="feature-card blue">
+                <img
+                    src="{{ url_for('static', filename='images/medical_shop.jpg') }}"
+                    alt="Medical Shops"
+                >
+                <h3>Medical Shops</h3>
+            </a>
+
+            <a href="/hospital" class="feature-card red">
+                <img
+                    src="{{ url_for('static', filename='images/hospital.jpg') }}"
+                    alt="Hospitals"
+                >
+                <h3>Hospitals</h3>
+            </a>
+
+        </section>
+
+
+        <!-- TOURIST PLACES -->
+        <section class="places" id="places">
+
+            <div class="section-heading">
+                <div>
+                    <span class="small-heading">EXPLORE THE DISTRICT</span>
+                    <h2 class="section-title">Popular Tourist Places</h2>
+                    <p>Discover amazing destinations around Chitradurga.</p>
+                </div>
+            </div>
+
+            <div class="places-container">
+
+                <div class="place-card">
+                    <img
+                        src="{{ url_for('static', filename='images/chitradurga_fort.jpg') }}"
+                        alt="Chitradurga Fort"
+                    >
+                    <div class="place-content">
+                        <h3>Chitradurga Fort</h3>
+                        <p>Chitradurga</p>
+                    </div>
+                </div>
+
+                <div class="place-card">
+                    <img
+                        src="{{ url_for('static', filename='images/vanivilas.jpg') }}"
+                        alt="Vani Vilas Sagar"
+                    >
+                    <div class="place-content">
+                        <h3>Vani Vilas Sagar</h3>
+                        <p>Hiriyur</p>
+                    </div>
+                </div>
+
+                <div class="place-card">
+                    <img
+                        src="{{ url_for('static', filename='images/chandravalli.jpg') }}"
+                        alt="Chandravalli Caves"
+                    >
+                    <div class="place-content">
+                        <h3>Chandravalli Caves</h3>
+                        <p>Chitradurga</p>
+                    </div>
+                </div>
+
+                <div class="place-card">
+                    <img
+                        src="{{ url_for('static', filename='images/jogimatti.jpg') }}"
+                        alt="Jogimatti"
+                    >
+                    <div class="place-content">
+                        <h3>Jogimatti</h3>
+                        <p>Chitradurga</p>
+                    </div>
+                </div>
+
+                <div class="place-card">
+                    <img
+                        src="{{ url_for('static', filename='images/adumalleshwara.jpg') }}"
+                        alt="Adumalleshwara"
+                    >
+                    <div class="place-content">
+                        <h3>Adumalleshwara</h3>
+                        <p>Near Chitradurga</p>
+                    </div>
+                </div>
+
+                <div class="place-card">
+                    <img
+                        src="{{ url_for('static', filename='images/murugha_matha.jpg') }}"
+                        alt="Murugha Matha"
+                    >
+                    <div class="place-content">
+                        <h3>Murugha Matha</h3>
+                        <p>Chitradurga</p>
+                    </div>
+                </div>
+
+                <div class="place-card">
+                    <img
+                        src="{{ url_for('static', filename='images/holalkere_ganesha.jpg') }}"
+                        alt="Holalkere Ganesha Temple"
+                    >
+                    <div class="place-content">
+                        <h3>Holalkere Ganesha Temple</h3>
+                        <p>Holalkere</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MAP AND INFORMATION -->
+        <section class="bottom-section" id="map">
+
+            <div class="map-box">
+
+                <h2 class="section-title">Explore Chitradurga Map</h2>
+
+                <iframe
+                    src="https://maps.google.com/maps?q=Chitradurga%20Karnataka&t=&z=12&ie=UTF8&iwloc=&output=embed"
+                    width="100%"
+                    height="350"
+                    style="border:0;"
+                    loading="lazy">
+                </iframe>
+
+            </div>
+
+
+            <div class="information-column">
+
+                <!-- WEATHER -->
+                <div class="info-box weather-box">
+
+                    <h2>Weather in Chitradurga</h2>
+
+                    {% if weather %}
+
+                        <h1 class="weather-temperature">
+                            {{ weather.temperature }}°C
+                        </h1>
+
+                        <p>{{ weather.condition }}</p>
+                        <p>Feels Like: {{ weather.feels_like }}°C</p>
+                        <p>Humidity: {{ weather.humidity }}%</p>
+                        <p>Wind Speed: {{ weather.wind_speed }} km/h</p>
+
+                    {% else %}
+
+                        <p>Weather information unavailable.</p>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- QUICK INFORMATION -->
+                <div class="info-box">
+
+                    <h2>Quick Information</h2>
+
+                    <p>District: Chitradurga</p>
+                    <p>State: Karnataka</p>
+                    <p>Country: India</p>
+
+                </div>
+
+
+                <!-- EMERGENCY CONTACTS -->
+                <div class="info-box emergency-box" id="emergency">
+
+                    <h2>🚨 Emergency Contacts</h2>
+
+                    <p>
+                        🚔 Police Station:
+                        <strong>
+                            <a href="tel:08194222933">08194-222933</a>
+                        </strong>
+                    </p>
+
+                    <p>
+                        🏥 District Government Hospital:
+                        <strong>
+                            <a href="tel:08194234710">08194-234710</a>
+                        </strong>
+                    </p>
+
+                    <p>
+                        🚑 Ambulance:
+                        <strong>
+                            <a href="tel:108">108</a>
+                        </strong>
+                    </p>
+
+                    <p>
+                        📞 All Emergency Services:
+                        <strong>
+                            <a href="tel:112">112</a>
+                        </strong>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TRIP PLANNER -->
+        <section class="service-sections" id="planner">
+
+            <div class="service-box">
+
+                <h2>Trip Planner</h2>
+
+                <p>
+                    Plan your Chitradurga visit with ready-made
+                    and customised itineraries.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT -->
+        <section class="service-sections" id="about">
+
+            <div class="service-box">
+
+                <h2>About SmartTour</h2>
+
+                <p>
+                    SmartTour helps visitors explore Chitradurga district
+                    through information about tourist attractions,
+                    accommodation, food and essential services.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            <p>© 2026 SmartTour | Explore Chitradurga</p>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+<script>
+
+function searchPlace() {
+
+    let input = document.getElementById("searchInput")
+        .value.toLowerCase().trim();
+
+    let places = document.querySelectorAll(".place-card");
+
+    let found = false;
+
+    places.forEach(function(place) {
+
+        let matches = place.innerText.toLowerCase().includes(input);
+
+        place.style.display = matches ? "" : "none";
+
+        if (matches) {
+            found = true;
+        }
+
+    });
+
+    if (input === "") {
+
+        places.forEach(place => place.style.display = "");
+
+        return;
+    }
+
+    if (!found) {
+        alert("No matching tourist place found.");
+    }
+
+}
+
+</script>
+
+</body>
+</html>

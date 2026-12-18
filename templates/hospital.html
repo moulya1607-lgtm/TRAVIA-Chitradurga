@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospitals | SmartTour Chitradurga</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f8f7;
+            color: #263b38;
+        }
+
+        header {
+            background: linear-gradient(135deg, #087f70, #13a58c);
+            color: white;
+            padding: 35px 7%;
+        }
+
+        header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: white;
+            text-decoration: none;
+            background: rgba(255,255,255,0.18);
+            padding: 10px 18px;
+            border-radius: 8px;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .emergency {
+            background: #fff0ed;
+            border-left: 5px solid #e34c3d;
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .emergency h3 {
+            color: #c0392b;
+            margin-bottom: 5px;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #d4e2df;
+            border-radius: 10px;
+            font-size: 15px;
+            outline: none;
+            margin-bottom: 18px;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .filters button {
+            border: none;
+            background: #dcefeb;
+            color: #087f70;
+            padding: 10px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .filters button.active,
+        .filters button:hover {
+            background: #087f70;
+            color: white;
+        }
+
+        .hospital-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 22px;
+        }
+
+        .hospital-card {
+            background: white;
+            padding: 23px;
+            border-radius: 13px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            border-top: 4px solid #13a58c;
+            transition: 0.2s;
+        }
+
+        .hospital-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .hospital-card h3 {
+            color: #087f70;
+            margin-bottom: 12px;
+            font-size: 19px;
+        }
+
+        .hospital-card p {
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 9px;
+            color: #52615e;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 13px;
+        }
+
+        .government {
+            background: #e1edff;
+            color: #2457a6;
+        }
+
+        .private {
+            background: #e1f6e9;
+            color: #21834a;
+        }
+
+        .speciality {
+            background: #fff0d9;
+            color: #a76508;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 15px;
+        }
+
+        .actions a {
+            text-decoration: none;
+            padding: 9px 13px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .call {
+            background: #087f70;
+            color: white;
+        }
+
+        .map {
+            background: #e8f1ef;
+            color: #087f70;
+        }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            color: #777;
+        }
+
+        .note {
+            background: white;
+            padding: 18px;
+            margin-top: 30px;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.7;
+            color: #65716e;
+        }
+
+        footer {
+            background: #087f70;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            margin-top: 40px;
+        }
+
+        @media(max-width:600px) {
+            header h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🏥 Hospitals in Chitradurga</h1>
+    <p>Find government hospitals, private hospitals and speciality healthcare centres in and around Chitradurga.</p>
+    <a href="/" class="back">← Back to Dashboard</a>
+</header>
+
+<div class="container">
+
+    <div class="emergency">
+        <h3>🚑 Emergency Medical Assistance</h3>
+        <p><strong>Ambulance:</strong> 108</p>
+        <p><strong>Health Helpline:</strong> 104</p>
+        <p>For a medical emergency, call the ambulance service immediately.</p>
+    </div>
+
+    <input
+        type="text"
+        id="searchInput"
+        class="search-box"
+        placeholder="Search hospital name or location..."
+        onkeyup="filterHospitals()"
+    >
+
+    <div class="filters">
+        <button class="active" onclick="filterCategory('all', this)">All Hospitals</button>
+        <button onclick="filterCategory('government', this)">Government</button>
+        <button onclick="filterCategory('private', this)">Private</button>
+        <button onclick="filterCategory('speciality', this)">Speciality</button>
+    </div>
+
+    <div class="hospital-grid" id="hospitalGrid">
+
+        <div class="hospital-card" data-category="government">
+            <span class="badge government">Government Hospital</span>
+            <h3>District Government Hospital</h3>
+            <p>📍 B.D. Road, Prashanta Nagar, Chitradurga - 577501</p>
+            <p>☎ 08194-234710</p>
+            <p>General government healthcare facility serving Chitradurga and nearby areas.</p>
+            <div class="actions">
+                <a href="tel:08194234710" class="call">Call Hospital</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=District+Hospital+Chitradurga" target="_blank" class="map">Directions</a>
+            </div>
+        </div>
+
+        <div class="hospital-card" data-category="private">
+            <span class="badge private">Private Hospital</span>
+            <h3>Basaveshwara Medical College Hospital</h3>
+            <p>📍 SJM Campus, NH-4 Bypass, KHB Colony, Chitradurga - 577502</p>
+            <p>☎ 08194-222054</p>
+            <p>Medical college hospital and research centre providing multi-speciality healthcare.</p>
+            <div class="actions">
+                <a href="tel:08194222054" class="call">Call Hospital</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=Basaveshwara+Medical+College+Hospital+Chitradurga" target="_blank" class="map">Directions</a>
+            </div>
+        </div>
+
+        <div class="hospital-card" data-category="private">
+            <span class="badge private">Private Hospital</span>
+            <h3>Basappa Multispeciality Hospital</h3>
+            <p>📍 Turuvanur Road, Chitradurga - 577501</p>
+            <p>☎ 9880820999</p>
+            <p>Multi-speciality hospital offering medical and surgical care.</p>
+            <div class="actions">
+                <a href="tel:9880820999" class="call">Call Hospital</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=Basappa+Multispeciality+Hospital+Chitradurga" target="_blank" class="map">Directions</a>
+            </div>
+        </div>
+
+        <div class="hospital-card" data-category="private">
+            <span class="badge private">Private Hospital</span>
+            <h3>Akshay Global Hospital</h3>
+            <p>📍 Opposite Sri Rama Kalyana Mantap, Challakere Road, Chitradurga</p>
+            <p>☎ 9845200810</p>
+            <p>Private hospital providing healthcare services in Chitradurga.</p>
+            <div class="actions">
+                <a href="tel:9845200810" class="call">Call Hospital</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=Akshay+Global+Hospital+Chitradurga" target="_blank" class="map">Directions</a>
+            </div>
+        </div>
+
+        <div class="hospital-card" data-category="speciality">
+            <span class="badge speciality">Eye Hospital</span>
+            <h3>Drishti Eye Hospital</h3>
+            <p>📍 Durgadasiri Complex, near RTO Office, Turuvanur Road, Chitradurga</p>
+            <p>☎ 9060321255</p>
+            <p>Speciality eye care centre.</p>
+            <div class="actions">
+                <a href="tel:9060321255" class="call">Call Hospital</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=Drishti+Eye+Hospital+Chitradurga" target="_blank" class="map">Directions</a>
+            </div>
+        </div>
+
+        <div class="hospital-card" data-category="speciality">
+            <span class="badge speciality">Eye Hospital</span>
+            <h3>Nethrajothi Eye Hospital</h3>
+            <p>📍 Turuvanur Road, near New Water Tank, Chitradurga</p>
+            <p>☎ 9448154572</p>
+            <p>Speciality eye care and ophthalmology services.</p>
+            <div class="actions">
+                <a href="tel:9448154572" class="call">Call Hospital</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=Nethrajothi+Eye+Hospital+Chitradurga" target="_blank" class="map">Directions</a>
+            </div>
+        </div>
+
+        <div class="hospital-card" data-category="private">
+            <span class="badge private">Private Hospital</span>
+            <h3>Disha Hospital</h3>
+            <p>📍 S. Nijalingappa Road, V.P. Extension, opposite Horticulture Office, Chitradurga</p>
+            <p>☎ 8951723114</p>
+            <p>Specialist and surgical healthcare services.</p>
+            <div class="actions">
+                <a href="tel:8951723114" class="call">Call Hospital</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=Disha+Hospital+Chitradurga" target="_blank" class="map">Directions</a>
+            </div>
+        </div>
+
+        <div class="hospital-card" data-category="speciality">
+            <span class="badge speciality">Maternity & Women's Health</span>
+            <h3>Sri Sai Narayana Hospital</h3>
+            <p>📍 Challakere Road, near Shaneswar Temple, KHB Colony, Chitradurga</p>
+            <p>☎ 9535026355</p>
+            <p>Women's healthcare, maternity and fertility-related services.</p>
+            <div class="actions">
+                <a href="tel:9535026355" class="call">Call Hospital</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=Sri+Sai+Narayana+Hospital+Chitradurga" target="_blank" class="map">Directions</a>
+            </div>
+        </div>
+
+        <div class="hospital-card" data-category="speciality">
+            <span class="badge speciality">Women's & Child Healthcare</span>
+            <h3>Keerthi Hospital</h3>
+            <p>📍 V.P. Extension, Main Road, CK Pura, Chitradurga</p>
+            <p>☎ 8431086156</p>
+            <p>Hospital listed for women's and child healthcare services.</p>
+            <div class="actions">
+                <a href="tel:8431086156" class="call">Call Hospital</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=Keerthi+Hospital+Chitradurga" target="_blank" class="map">Directions</a>
+            </div>
+        </div>
+
+        <div class="hospital-card" data-category="private">
+            <span class="badge private">Private Hospital</span>
+            <h3>Krishna Multispeciality Nursing Home</h3>
+            <p>📍 Lakshmi Bazar Road, Chickpet, Chitradurga</p>
+            <p>☎ 7022630293</p>
+            <p>Private nursing home providing healthcare services.</p>
+            <div class="actions">
+                <a href="tel:7022630293" class="call">Call Hospital</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=Krishna+Multispeciality+Nursing+Home+Chitradurga" target="_blank" class="map">Directions</a>
+            </div>
+        </div>
+
+        <div class="hospital-card" data-category="private">
+            <span class="badge private">Private Hospital</span>
+            <h3>Fort SB Hospital</h3>
+            <p>📍 114/115, Mecca Masjid Road, Nehru Nagar, Chitradurga</p>
+            <p>☎ 8147650729</p>
+            <p>Local hospital providing healthcare services.</p>
+            <div class="actions">
+                <a href="tel:8147650729" class="call">Call Hospital</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=Fort+SB+Hospital+Chitradurga" target="_blank" class="map">Directions</a>
+            </div>
+        </div>
+
+        <div class="hospital-card" data-category="private">
+            <span class="badge private">Private Hospital</span>
+            <h3>Sarji Vedaantha Hospital</h3>
+            <p>📍 Chickpet, Chitradurga - 577501</p>
+            <p>☎ 08152-848445</p>
+            <p>Multi-speciality hospital serving Chitradurga and nearby areas.</p>
+            <div class="actions">
+                <a href="tel:08152848445" class="call">Call Hospital</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=Sarji+Vedaantha+Hospital+Chitradurga" target="_blank" class="map">Directions</a>
+            </div>
+        </div>
+
+        <div class="hospital-card" data-category="private">
+            <span class="badge private">Private Hospital</span>
+            <h3>Kotresh Super Speciality Hospital</h3>
+            <p>📍 Turuvanur Road, near Vasavi Lab, CK Pura, Chitradurga</p>
+            <p>☎ Contact number not verified</p>
+            <p>Speciality healthcare facility in Chitradurga.</p>
+            <div class="actions">
+                <a href="https://www.google.com/maps/search/?api=1&query=Kotresh+Super+Speciality+Hospital+Chitradurga" target="_blank" class="map">Directions</a>
+            </div>
+        </div>
+
+        <div class="hospital-card" data-category="private">
+            <span class="badge private">Private Hospital</span>
+            <h3>PVS Hospital</h3>
+            <p>📍 6th Cross East, JCR Extension, Chitradurga</p>
+            <p>☎ Contact number not verified</p>
+            <p>Private multi-speciality healthcare facility.</p>
+            <div class="actions">
+                <a href="https://www.google.com/maps/search/?api=1&query=PVS+Hospital+Chitradurga" target="_blank" class="map">Directions</a>
+            </div>
+        </div>
+
+        <div class="hospital-card" data-category="government">
+            <span class="badge government">Government Hospital</span>
+            <h3>Mother and Child Hospital</h3>
+            <p>📍 Government Hospital Road, Prashanta Nagar, Chitradurga</p>
+            <p>☎ Contact through District Hospital</p>
+            <p>Government facility for maternal and child healthcare, located at the District Hospital campus.</p>
+            <div class="actions">
+                <a href="tel:08194234710" class="call">Call District Hospital</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=Mother+and+Child+Hospital+Chitradurga" target="_blank" class="map">Directions</a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="no-results" id="noResults">
+        No hospitals found. Try another search.
+    </div>
+
+    <div class="note">
+        <strong>Important Note:</strong> Hospital details and telephone numbers are collected from public listings. Please call before visiting to confirm the contact number, availability of doctors, emergency services and timings. The listing does not guarantee that every facility provides 24-hour emergency care.
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 SmartTour | Explore Chitradurga</p>
+</footer>
+
+<script>
+    let selectedCategory = "all";
+
+    function filterHospitals() {
+        const search = document.getElementById("searchInput").value.toLowerCase();
+        const cards = document.querySelectorAll(".hospital-card");
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+            const matchesSearch = card.innerText.toLowerCase().includes(search);
+            const matchesCategory =
+                selectedCategory === "all" ||
+                card.dataset.category === selectedCategory;
+
+            if (matchesSearch && matchesCategory) {
+                card.style.display = "block";
+                visibleCount++;
+            } else {
+                card.style.display = "none";
+            }
+        });
+
+        document.getElementById("noResults").style.display =
+            visibleCount === 0 ? "block" : "none";
+    }
+
+    function filterCategory(category, button) {
+        selectedCategory = category;
+
+        document.querySelectorAll(".filters button").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+        filterHospitals();
+    }
+</script>
+
+</body>
+</html>

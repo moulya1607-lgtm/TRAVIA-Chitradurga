@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Shops | SmartTour Chitradurga</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #f4f8f6;
+            color: #263b31;
+        }
+
+        header {
+            background: linear-gradient(120deg, #075b50, #159b83);
+            color: white;
+            padding: 35px 7%;
+        }
+
+        .back {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            background: rgba(255,255,255,0.18);
+            padding: 10px 18px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 15px;
+            opacity: 0.9;
+        }
+
+        .container {
+            width: 86%;
+            margin: 35px auto;
+        }
+
+        .intro {
+            margin-bottom: 25px;
+        }
+
+        .intro h2 {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .intro p {
+            color: #718078;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 15px 18px;
+            border: 1px solid #dce7e1;
+            border-radius: 10px;
+            outline: none;
+            font-size: 15px;
+            margin: 20px 0;
+            background: white;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .filters button {
+            padding: 10px 18px;
+            border: 1px solid #159b83;
+            background: white;
+            color: #087463;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .filters button.active,
+        .filters button:hover {
+            background: #087463;
+            color: white;
+        }
+
+        .medical-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 23px;
+        }
+
+        .medical-card {
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+            border: 1px solid #edf1ee;
+            transition: 0.25s;
+        }
+
+        .medical-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+        }
+
+        .card-top {
+            height: 105px;
+            background: linear-gradient(120deg, #d8f5eb, #b5e8d7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .category {
+            display: inline-block;
+            background: #e3f5ee;
+            color: #087463;
+            padding: 5px 10px;
+            font-size: 11px;
+            border-radius: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .card-content h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: #174b3d;
+        }
+
+        .details {
+            font-size: 13px;
+            color: #66756d;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .details strong {
+            color: #344b3a;
+        }
+
+        .actions {
+            display: flex;
+            gap: 9px;
+            margin-top: 12px;
+        }
+
+        .actions a {
+            flex: 1;
+            text-align: center;
+            padding: 10px 5px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .call {
+            background: #e4f5ed;
+            color: #087463;
+        }
+
+        .map {
+            background: #087463;
+            color: white;
+        }
+
+        .notice {
+            margin-top: 35px;
+            padding: 17px;
+            background: #fff8e6;
+            border-left: 4px solid #e5a52e;
+            border-radius: 8px;
+            color: #72551e;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            color: #777;
+            grid-column: 1 / -1;
+        }
+
+        footer {
+            margin-top: 50px;
+            padding: 22px;
+            text-align: center;
+            background: #075b50;
+            color: white;
+            font-size: 13px;
+        }
+
+        @media(max-width: 950px) {
+            .medical-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            .medical-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                width: 92%;
+            }
+
+            header h1 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="/" class="back">← Back to Dashboard</a>
+    <h1>💊 Medical Shops in Chitradurga</h1>
+    <p>Find nearby pharmacies, medicine stores and generic medicine centres.</p>
+</header>
+
+<div class="container">
+
+    <div class="intro">
+        <h2>Find a Medical Store</h2>
+        <p>Explore pharmacies across Chitradurga and find contact details and directions.</p>
+    </div>
+
+    <input
+        type="text"
+        id="searchInput"
+        class="search-box"
+        placeholder="Search medical shop or location..."
+        onkeyup="filterMedical()"
+    >
+
+    <div class="filters">
+        <button class="active" onclick="filterCategory('all', this)">All</button>
+        <button onclick="filterCategory('apollo', this)">Apollo Pharmacy</button>
+        <button onclick="filterCategory('local', this)">Local Medical Shops</button>
+        <button onclick="filterCategory('generic', this)">Generic Medicines</button>
+        <button onclick="filterCategory('late', this)">Late / 24-hour Listings</button>
+    </div>
+
+    <div class="medical-grid" id="medicalGrid">
+
+        <!-- APOLLO PHARMACY -->
+
+        <div class="medical-card" data-category="apollo">
+            <div class="card-top">💊</div>
+            <div class="card-content">
+                <span class="category">APOLLO PHARMACY</span>
+                <h3>Apollo Pharmacy – B D Road</h3>
+                <div class="details">
+                    📍 Opposite Government Junior College, B D Road<br>
+                    🕒 Listed hours: 7 AM – 11 PM<br>
+                    📞 08194-226630<br>
+                    🏙️ Chitradurga – 577501
+                </div>
+                <div class="actions">
+                    <a class="call" href="tel:08194226630">Call</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=Apollo+Pharmacy+BD+Road+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="medical-card" data-category="apollo">
+            <div class="card-top">💊</div>
+            <div class="card-content">
+                <span class="category">APOLLO PHARMACY</span>
+                <h3>Apollo Pharmacy – Church Road</h3>
+                <div class="details">
+                    📍 Near Police Bar Line, Church Road<br>
+                    🕒 Listed hours: 7 AM – 11 PM<br>
+                    📞 08194-200603<br>
+                    🏙️ Chitradurga – 577501
+                </div>
+                <div class="actions">
+                    <a class="call" href="tel:08194200603">Call</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=Apollo+Pharmacy+Church+Road+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="medical-card" data-category="apollo">
+            <div class="card-top">💊</div>
+            <div class="card-content">
+                <span class="category">APOLLO PHARMACY</span>
+                <h3>Apollo Pharmacy – Toll Gate</h3>
+                <div class="details">
+                    📍 Near Challakere Toll Gate<br>
+                    🕒 Listed hours: 7 AM – 11 PM<br>
+                    📞 08194-200772<br>
+                    🏙️ Chitradurga – 577501
+                </div>
+                <div class="actions">
+                    <a class="call" href="tel:08194200772">Call</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=Apollo+Pharmacy+Toll+Gate+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="medical-card" data-category="apollo">
+            <div class="card-top">💊</div>
+            <div class="card-content">
+                <span class="category">APOLLO PHARMACY</span>
+                <h3>Apollo Pharmacy – IUDP Layout</h3>
+                <div class="details">
+                    📍 Main Road, IUDP Layout<br>
+                    🕒 Listed hours: 7 AM – 11 PM<br>
+                    📞 08194-200531<br>
+                    🏙️ Chitradurga – 577501
+                </div>
+                <div class="actions">
+                    <a class="call" href="tel:08194200531">Call</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=Apollo+Pharmacy+IUDP+Layout+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="medical-card" data-category="apollo">
+            <div class="card-top">💊</div>
+            <div class="card-content">
+                <span class="category">APOLLO PHARMACY</span>
+                <h3>Apollo Pharmacy – Vidyanagar</h3>
+                <div class="details">
+                    📍 Near Ayyappa Temple, Mitra Layout<br>
+                    🕒 Listed hours: 7 AM – 11 PM<br>
+                    📞 08194-200066<br>
+                    🏙️ Chitradurga – 577501
+                </div>
+                <div class="actions">
+                    <a class="call" href="tel:08194200066">Call</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=Apollo+Pharmacy+Vidyanagar+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="medical-card" data-category="apollo">
+            <div class="card-top">💊</div>
+            <div class="card-content">
+                <span class="category">APOLLO PHARMACY</span>
+                <h3>Apollo Pharmacy – Holalkere Road</h3>
+                <div class="details">
+                    📍 Opposite Indian Bank, Eshwar Nilaya<br>
+                    🕒 Listed hours: 7 AM – 11 PM<br>
+                    📞 08194-225151<br>
+                    🏙️ Chitradurga – 577501
+                </div>
+                <div class="actions">
+                    <a class="call" href="tel:08194225151">Call</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=Apollo+Pharmacy+Holalkere+Road+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="medical-card" data-category="apollo">
+            <div class="card-top">💊</div>
+            <div class="card-content">
+                <span class="category">APOLLO PHARMACY</span>
+                <h3>Apollo Pharmacy – Chickpet</h3>
+                <div class="details">
+                    📍 Kote Road, Chickpet<br>
+                    🕒 Listed hours: 7 AM – 11 PM<br>
+                    📞 08194-225499<br>
+                    🏙️ Chitradurga – 577501
+                </div>
+                <div class="actions">
+                    <a class="call" href="tel:08194225499">Call</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=Apollo+Pharmacy+Chickpet+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="medical-card" data-category="apollo">
+            <div class="card-top">💊</div>
+            <div class="card-content">
+                <span class="category">APOLLO PHARMACY</span>
+                <h3>Apollo Pharmacy – JCR Extension</h3>
+                <div class="details">
+                    📍 JCR Extension, 5th Block<br>
+                    🕒 Listed hours: 7 AM – 11 PM<br>
+                    📞 08194-231056<br>
+                    🏙️ Chitradurga – 577501
+                </div>
+                <div class="actions">
+                    <a class="call" href="tel:08194231056">Call</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=Apollo+Pharmacy+JCR+Extension+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="medical-card" data-category="apollo">
+            <div class="card-top">💊</div>
+            <div class="card-content">
+                <span class="category">APOLLO PHARMACY</span>
+                <h3>Apollo Pharmacy – Jogimatti Road</h3>
+                <div class="details">
+                    📍 Opposite Manjunatha Complex, Jogimatti Main Road<br>
+                    🕒 Listed hours: 7 AM – 11 PM<br>
+                    📞 08194-200540<br>
+                    🏙️ Chitradurga – 577501
+                </div>
+                <div class="actions">
+                    <a class="call" href="tel:08194200540">Call</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=Apollo+Pharmacy+Jogimatti+Road+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="medical-card" data-category="apollo">
+            <div class="card-top">💊</div>
+            <div class="card-content">
+                <span class="category">APOLLO PHARMACY</span>
+                <h3>Apollo Pharmacy – Basaveshwara Talkies Road</h3>
+                <div class="details">
+                    📍 Basaveshwara Talkies Road<br>
+                    🕒 Listed hours: 7 AM – 11 PM<br>
+                    📞 08194-225155<br>
+                    🏙️ Chitradurga – 577501
+                </div>
+                <div class="actions">
+                    <a class="call" href="tel:08194225155">Call</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=Apollo+Pharmacy+Basaveshwara+Talkies+Road+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- LOCAL MEDICAL SHOPS -->
+
+        <div class="medical-card" data-category="local">
+            <div class="card-top">🏥</div>
+            <div class="card-content">
+                <span class="category">LOCAL MEDICAL SHOP</span>
+                <h3>Sri Rama Medical Emporium</h3>
+                <div class="details">
+                    📍 B D Road, opposite Balaji Bakery, Main Circle<br>
+                    🕒 Listed hours: 9:45 AM – 9:45 PM<br>
+                    📞 +91 97425 10448<br>
+                    ⭐ Local pharmacy
+                </div>
+                <div class="actions">
+                    <a class="call" href="tel:+919742510448">Call</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=Sri+Rama+Medical+Emporium+Main+Circle+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="medical-card" data-category="local">
+            <div class="card-top">🏥</div>
+            <div class="card-content">
+                <span class="category">LOCAL MEDICAL SHOP</span>
+                <h3>Sri Rama Medical Emporium – Holalkere Road</h3>
+                <div class="details">
+                    📍 Neelakanteswara Extension, Chickpet<br>
+                    🕒 Listed hours: 8:30 AM – 11 PM<br>
+                    📞 +91 91108 98885<br>
+                    ⭐ Local pharmacy
+                </div>
+                <div class="actions">
+                    <a class="call" href="tel:+919110898885">Call</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=Sri+Rama+Medical+Emporium+Holalkere+Road+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="medical-card" data-category="local">
+            <div class="card-top">🏥</div>
+            <div class="card-content">
+                <span class="category">LOCAL MEDICAL SHOP</span>
+                <h3>Bhagyalakshmi Medical Stores</h3>
+                <div class="details">
+                    📍 Turuvanur Road, Maniyur<br>
+                    🕒 Listed hours vary by day<br>
+                    📞 +91 81942 23675<br>
+                    ⭐ Local pharmacy
+                </div>
+                <div class="actions">
+                    <a class="call" href="tel:+918194223675">Call</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=Bhagyalakshmi+Medical+Stores+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="medical-card" data-category="local">
+            <div class="card-top">🏥</div>
+            <div class="card-content">
+                <span class="category">LOCAL MEDICAL SHOP</span>
+                <h3>Sri Ranganatha Medicals</h3>
+                <div class="details">
+                    📍 Vijayanagar, B D Road area<br>
+                    🕒 Listed hours: 10 AM – 11:59 PM<br>
+                    📞 +91 98453 44365<br>
+                    ⭐ Local pharmacy
+                </div>
+                <div class="actions">
+                    <a class="call" href="tel:+919845344365">Call</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=Sri+Ranganatha+Medicals+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="medical-card" data-category="local">
+            <div class="card-top">🏥</div>
+            <div class="card-content">
+                <span class="category">LOCAL MEDICAL SHOP</span>
+                <h3>A K Medical and General Stores</h3>
+                <div class="details">
+                    📍 Opposite JJ Hatti, Azad Nagar East, Vijayanagar<br>
+                    🕒 Listed hours vary by day<br>
+                    📞 +91 63609 10016<br>
+                    ⭐ General medical store
+                </div>
+                <div class="actions">
+                    <a class="call" href="tel:+916360910016">Call</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=A+K+Medical+and+General+Stores+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- GENERIC MEDICINES -->
+
+        <div class="medical-card" data-category="generic">
+            <div class="card-top">💚</div>
+            <div class="card-content">
+                <span class="category">GENERIC MEDICINES</span>
+                <h3>Sri Sai Generic Medicals</h3>
+                <div class="details">
+                    📍 Chickpet, Chitradurga<br>
+                    🕒 Listed hours: 9 AM – 10 PM<br>
+                    📞 +91 83106 94621<br>
+                    💚 Generic medicine pharmacy
+                </div>
+                <div class="actions">
+                    <a class="call" href="tel:+918310694621">Call</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=Sri+Sai+Generic+Medicals+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="medical-card" data-category="generic">
+            <div class="card-top">💚</div>
+            <div class="card-content">
+                <span class="category">GENERIC MEDICINES</span>
+                <h3>Pradhan Mantri Bhartiya Janaushadhi Kendra</h3>
+                <div class="details">
+                    📍 Government Hospital premises, Chitradurga district<br>
+                    📞 Confirm local outlet and availability before visiting<br>
+                    💚 Affordable generic medicines
+                </div>
+                <div class="actions">
+                    <a class="call" href="tel:18001808080">PMBI Helpline</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=Jan+Aushadhi+Kendra+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- LATE / 24 HOUR LISTINGS -->
+
+        <div class="medical-card" data-category="late">
+            <div class="card-top">🌙</div>
+            <div class="card-content">
+                <span class="category">24-HOUR LISTING</span>
+                <h3>SLV Medicare</h3>
+                <div class="details">
+                    📍 Opposite SJM Dental College, B D Road<br>
+                    🕒 Listed as 24 hours<br>
+                    📞 +91 81235 28894<br>
+                    ⚠️ Call before travelling at night
+                </div>
+                <div class="actions">
+                    <a class="call" href="tel:+918123528894">Call</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=SLV+Medicare+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="medical-card" data-category="late">
+            <div class="card-top">🌙</div>
+            <div class="card-content">
+                <span class="category">24-HOUR LISTING</span>
+                <h3>Spoorthi Medicals</h3>
+                <div class="details">
+                    📍 MH Road, 2nd Cross Road, opposite Tippu Sulthan Memorial Hall<br>
+                    🕒 Listed as 24 hours<br>
+                    📞 063630 38055<br>
+                    ⚠️ Call before travelling at night
+                </div>
+                <div class="actions">
+                    <a class="call" href="tel:06363038055">Call</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=Spoorthi+Medicals+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="medical-card" data-category="late">
+            <div class="card-top">🌙</div>
+            <div class="card-content">
+                <span class="category">24-HOUR LISTING</span>
+                <h3>Svaasto Pharma</h3>
+                <div class="details">
+                    📍 Near Old Vaishali Circle, B D Road, CK Pura<br>
+                    🕒 Listed as 24 hours<br>
+                    📞 +91 79753 01418<br>
+                    ⚠️ Call before travelling at night
+                </div>
+                <div class="actions">
+                    <a class="call" href="tel:+917975301418">Call</a>
+                    <a class="map" target="_blank"
+                       href="https://www.google.com/maps/search/?api=1&query=Svaasto+Pharma+Chitradurga">Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="no-results" id="noResults">
+            No medical shops found. Try another search.
+        </div>
+
+    </div>
+
+    <div class="notice">
+        <strong>Important information:</strong><br>
+        Store details, phone numbers and opening hours are based on publicly available
+        listings and may change. Some stores listed as 24-hour pharmacies may not
+        maintain round-the-clock service every day. Always call before visiting,
+        especially at night. Medicine availability can vary. Prescription medicines
+        should be purchased and used under appropriate medical guidance.
+    </div>
+
+</div>
+
+<footer>
+    © 2026 SmartTour | Explore Chitradurga
+</footer>
+
+<script>
+    let selectedCategory = "all";
+
+    function filterCategory(category, button) {
+        selectedCategory = category;
+
+        document.querySelectorAll(".filters button").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+        filterMedical();
+    }
+
+    function filterMedical() {
+        let search = document.getElementById("searchInput")
+            .value.toLowerCase();
+
+        let cards = document.querySelectorAll(".medical-card");
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+            let category = card.dataset.category;
+            let text = card.innerText.toLowerCase();
+
+            let categoryMatch =
+                selectedCategory === "all" ||
+                category === selectedCategory;
+
+            let searchMatch = text.includes(search);
+
+            if (categoryMatch && searchMatch) {
+                card.style.display = "block";
+                visibleCount++;
+            } else {
+                card.style.display = "none";
+            }
+        });
+
+        document.getElementById("noResults").style.display =
+            visibleCount === 0 ? "block" : "none";
+    }
+</script>
+
+</body>
+</html>

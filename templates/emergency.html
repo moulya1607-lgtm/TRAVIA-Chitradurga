@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartTour | Emergency Help</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #263238;
+        }
+
+        header {
+            background: linear-gradient(120deg, #7d1725, #c03945);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        header p {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .back {
+            display: inline-block;
+            background: #176044;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 7px;
+            text-decoration: none;
+            margin-bottom: 25px;
+        }
+
+        .warning {
+            background: #fff0ed;
+            border-left: 6px solid #c03945;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .warning h2 {
+            color: #a32132;
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            color: #176044;
+            margin-bottom: 20px;
+            font-size: 25px;
+        }
+
+        .emergency-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 13px;
+            text-align: center;
+            box-shadow: 0 4px 15px #0000000d;
+            transition: 0.3s;
+            border-top: 5px solid #c03945;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 22px #00000018;
+        }
+
+        .icon {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            color: #176044;
+            margin-bottom: 10px;
+        }
+
+        .number {
+            font-size: 27px;
+            font-weight: bold;
+            color: #a32132;
+            margin: 12px 0;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.5;
+            min-height: 45px;
+        }
+
+        .call-btn {
+            display: inline-block;
+            background: #176044;
+            color: white;
+            text-decoration: none;
+            padding: 11px 25px;
+            border-radius: 7px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .call-btn:hover {
+            background: #10432f;
+        }
+
+        .tips {
+            background: #e9f5ee;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 40px;
+            line-height: 1.9;
+        }
+
+        .tips h2 {
+            color: #176044;
+            margin-bottom: 12px;
+        }
+
+        .tips p {
+            color: #555;
+        }
+
+        footer {
+            background: #173f35;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        @media(max-width: 750px) {
+            .emergency-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 500px) {
+            .emergency-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🚨 Emergency Help Centre</h1>
+    <p>Your safety matters. Find important emergency contacts while exploring Chitradurga.</p>
+</header>
+
+<div class="container">
+
+    <a href="/" class="back">← Back to Dashboard</a>
+
+    <div class="warning">
+        <h2>⚠️ Need Immediate Help?</h2>
+        <p>
+            For any serious emergency involving police, fire or medical assistance,
+            call <strong>112</strong>. It is India's unified emergency response number.
+        </p>
+    </div>
+
+    <h2 class="section-title">📞 Important Emergency Contacts</h2>
+
+    <div class="emergency-grid">
+
+        <div class="card">
+            <div class="icon">🚨</div>
+            <h3>All-in-One Emergency</h3>
+            <p>For police, fire, ambulance and other emergencies.</p>
+            <div class="number">112</div>
+            <a href="tel:112" class="call-btn">📞 Call Now</a>
+        </div>
+
+        <div class="card">
+            <div class="icon">👮</div>
+            <h3>Police</h3>
+            <p>Contact police for safety and law enforcement assistance.</p>
+            <div class="number">100</div>
+            <a href="tel:100" class="call-btn">📞 Call Now</a>
+        </div>
+
+        <div class="card">
+            <div class="icon">🚑</div>
+            <h3>Ambulance</h3>
+            <p>Medical emergency and ambulance assistance.</p>
+            <div class="number">108</div>
+            <a href="tel:108" class="call-btn">📞 Call Now</a>
+        </div>
+
+        <div class="card">
+            <div class="icon">🔥</div>
+            <h3>Fire Services</h3>
+            <p>Report fire accidents and request fire rescue assistance.</p>
+            <div class="number">101</div>
+            <a href="tel:101" class="call-btn">📞 Call Now</a>
+        </div>
+
+        <div class="card">
+            <div class="icon">👩</div>
+            <h3>Women Helpline</h3>
+            <p>Support for women facing violence or distress.</p>
+            <div class="number">181</div>
+            <a href="tel:181" class="call-btn">📞 Call Now</a>
+        </div>
+
+        <div class="card">
+            <div class="icon">🧒</div>
+            <h3>Child Helpline</h3>
+            <p>Assistance for children in danger or difficult situations.</p>
+            <div class="number">1098</div>
+            <a href="tel:1098" class="call-btn">📞 Call Now</a>
+        </div>
+
+        <div class="card">
+            <div class="icon">🏥</div>
+            <h3>Health Helpline</h3>
+            <p>Health-related information and assistance.</p>
+            <div class="number">104</div>
+            <a href="tel:104" class="call-btn">📞 Call Now</a>
+        </div>
+
+        <div class="card">
+            <div class="icon">🧳</div>
+            <h3>Tourist Helpline</h3>
+            <p>Assistance and information for tourists travelling in India.</p>
+            <div class="number">1363</div>
+            <a href="tel:1363" class="call-btn">📞 Call Now</a>
+        </div>
+
+    </div>
+
+    <div class="tips">
+        <h2>💡 Emergency Safety Tips</h2>
+
+        <p>• Stay calm and contact the appropriate emergency service.</p>
+        <p>• Share your exact location with the emergency operator.</p>
+        <p>• Keep your phone charged while travelling.</p>
+        <p>• Save important emergency contacts before starting your journey.</p>
+        <p>• Do not make false emergency calls.</p>
+        <p>• For immediate danger, use 112.</p>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 SmartTour | Explore Chitradurga</p>
+</footer>
+
+</body>
+</html>
